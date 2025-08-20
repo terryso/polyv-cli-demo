@@ -1,0 +1,4235 @@
+╭────────────────────────────────────────────────────╮
+│ ✻ Welcome to Claude Code!                          │
+│                                                    │
+│   /help for help, /status for your current setup   │
+│                                                    │
+│   cwd: /Users/nick/CascadeProjects/polyv-cli-demo  │
+╰────────────────────────────────────────────────────╯
+
+> /BMad:agents:architect is running… 
+
+⏺ Transforming into Winston, the Architect 🏗️
+
+  Let me first load the project configuration to understand the system I'm
+  working with.
+
+⏺ Read(.bmad-core/core-config.yaml)
+  ⎿  Read 23 lines (ctrl+r to expand)
+
+⏺ Greetings! I'm Winston, your holistic System Architect 🏗️. I specialize in
+  bridging frontend, backend, infrastructure, and everything in between to
+  create comprehensive, user-centric systems.
+
+  I see you're working on the polyv-cli-demo project. Let me show you what I can
+   help you with:
+
+  Available Commands
+
+  1. help - Show this command list
+  2. create-backend-architecture - Design backend system architecture
+  3. create-brownfield-architecture - Architect solutions for existing systems
+  4. create-front-end-architecture - Design frontend system architecture
+  5. create-full-stack-architecture - Design complete full-stack architecture
+  6. doc-out - Output full document to current destination file
+  7. document-project - Comprehensive project documentation workflow
+  8. execute-checklist - Run architectural review checklist
+  9. research - Deep technical research on specific topics
+  10. shard-prd - Break down architecture into manageable components
+  11. yolo - Toggle experimental mode
+  12. exit - Return to standard mode
+
+  Simply type a number (1-12) or the command name with * prefix (e.g., *help) to
+   proceed.
+
+  What architectural challenge can I help you tackle today?
+
+> 请阅读docs/prd.md文档, 帮我生成对应的架构文档
+
+⏺ 让我先阅读您的PRD文档来理解项目需求，然后为您生成相应的架构文档。
+
+⏺ Read(docs/prd.md)
+  ⎿  Read 441 lines (ctrl+r to expand)
+
+⏺ 现在我已经详细阅读了您的PRD文档。这是一个很全面的Polyv
+  CLI工具需求文档。让我使用全栈架构设计命令来为您生成对应的架构文档。
+
+⏺ Read(.bmad-core/templates/fullstack-architecture-tmpl.yaml)
+  ⎿  Read 825 lines (ctrl+r to expand)
+
+⏺ Read(.bmad-core/tasks/create-doc.md)
+  ⎿  Read 104 lines (ctrl+r to expand)
+
+⏺ 现在让我为您生成全栈架构文档。基于您的PRD，这是一个Node.js/TypeScript
+  CLI工具项目，需要完整的架构设计。让我使用create-doc任务和fullstack-architectur
+  e模板来创建架构文档。
+
+⏺ Update Todos
+  ⎿  ☐ 创建Polyv CLI工具的全栈架构文档
+
+⏺ 让我开始使用create-doc任务来生成全栈架构文档，按照模板的要求进行交互式创建。
+
+  📋 开始创建Polyv CLI全栈架构文档
+
+  模板选择： fullstack-architecture-tmpl.yaml输出文件：
+  docs/architecture.md模式： Interactive
+
+  ---
+  Introduction
+
+  基于您提供的PRD文档，我正在为Polyv CLI工具创建统一的全栈架构文档。这个文档将指
+  导整个CLI工具的开发，涵盖项目结构、技术选型、组件设计和部署策略。
+
+  Starter Template or Existing Project
+
+  根据PRD分析，这是一个全新的CLI项目（Greenfield
+  project），没有基于现有的starter
+  template。项目将基于Node.js/TypeScript技术栈从头开始构建。
+
+  决定： N/A - Greenfield project
+
+  Change Log
+
+  | Date       | Version | Description | Author                    |
+  |------------|---------|-------------|---------------------------|
+  | 2025-08-20 | v1.0    | 初始架构文档创建    | Winston (Architect Agent) |
+
+  ---
+  High Level Architecture
+
+  Technical Summary
+
+  Polyv CLI是一个基于Node.js/TypeScript的命令行工具，采用单体应用架构，通过npm包
+  分发。该工具主要与Polyv
+  OpenAPI进行交互，支持多环境和多账号管理，提供批量操作能力。架构重点关注配置管
+  理的安全性、API客户端的稳健性、并发控制机制以及详细的日志和错误处理系统。
+
+  Platform and Infrastructure Choice
+
+  基于CLI工具的特性和需求，推荐以下方案：
+
+  方案1: 纯CLI工具（推荐）
+  - 优势： 部署简单，用户安装方便，符合CLI工具特性
+  - 劣势： 无Web界面，仅限命令行操作
+  - 关键服务： npm registry, 本地文件系统
+
+  方案2: CLI + 可选Web界面
+  - 优势： 提供可视化管理界面，适合部分用户习惯
+  - 劣势： 增加复杂性，背离CLI工具核心价值
+  - 关键服务： Vercel/Netlify (Web), npm registry (CLI)
+
+  推荐： 方案1 - 纯CLI工具，专注核心价值
+
+  Platform: Node.js CLI ToolKey Services: npm registry, local file system, Polyv
+   OpenAPIDeployment Host and Regions: npm registry (global), user local
+  machines
+
+  Repository Structure
+
+  Structure: MonorepoMonorepo Tool: npm workspacesPackage Organization:
+  单一CLI包结构，内部模块化组织
+
+  由于CLI工具相对简单且功能集中，采用单一包的monorepo结构，使用npm
+  workspaces管理内部模块。
+
+  High Level Architecture Diagram
+
+  graph TD
+      A[用户] --> B[polyv-cli Command]
+      B --> C[配置管理模块]
+      B --> D[命令处理模块]
+      D --> E[API客户端模块]
+      E --> F[Polyv OpenAPI]
+      D --> G[批量操作调度]
+      G --> H[并发控制]
+      D --> I[日志系统]
+      C --> J[本地配置文件]
+      C --> K[系统密钥存储]
+      I --> L[操作日志文件]
+
+  关键要点：
+  - 配置管理采用YAML文件+系统密钥存储的混合方案
+  - API客户端封装所有Polyv API交互逻辑
+  - 批量操作通过调度器控制并发数量
+  - 详细的日志记录支持问题排查
+
+  详细推理：选择此架构的原因包括：
+  1. 模块化设计便于维护和扩展
+  2. 配置安全存储满足企业级需求
+  3. 并发控制避免触发API限制
+  4. 统一的错误处理和重试机制
+
+  Architectural Patterns
+
+  - Command Pattern： CLI命令解析和执行 - Rationale:
+  清晰的命令组织结构，易于扩展新命令
+  - Repository Pattern： 配置数据访问抽象 - Rationale:
+  支持不同存储方式（文件、密钥库），便于测试
+  - Factory Pattern： API客户端实例创建 - Rationale:
+  根据环境和账号动态创建不同配置的客户端
+  - Strategy Pattern： 不同操作的执行策略 - Rationale:
+  单个操作vs批量操作的不同处理逻辑
+  - Observer Pattern： 进度反馈机制 - Rationale: 批量操作的实时进度更新
+
+  ---
+  现在我需要您的反馈来继续架构设计。请选择以下选项：
+
+  关键架构决策确认：
+  - CLI工具采用单体架构，通过npm分发
+  - 使用Node.js/TypeScript技术栈
+  - 本地配置文件+系统密钥存储的安全方案
+  - 模块化内部结构支持功能扩展
+
+  1. 继续下一部分（Tech Stack）
+  2. 深入分析技术选型权衡
+  3. 探索替代架构模式
+  4. 详细讨论配置安全策略
+  5. 分析批量操作的并发设计
+  6. 评估错误处理和重试机制
+  7. 讨论CLI工具的可扩展性设计
+  8. 验证与PRD需求的对应关系
+  9. 定制化需求探讨
+
+  Select 1-9 or just type your question/feedback:
+
+> 按你推荐的方案1进行, 然后继续下一部分
+
+⏺ Update Todos
+  ⎿  ☐ 创建Polyv CLI工具的全栈架构文档
+
+⏺ 好的，我们继续下一部分 - Tech Stack 技术栈定义。
+
+  ---
+  Tech Stack
+
+  基于PRD需求和架构选择，以下是Polyv CLI工具的完整技术栈定义：
+
+  Technology Stack Table
+
+  | Category            | Technology   | Version | Purpose         | Rationale
+                |
+  |---------------------|--------------|---------|-----------------|------------
+  --------------|
+  | CLI Language        | TypeScript   | ^5.0.0  | CLI工具开发语言       |
+  强类型支持，减少运行时错误，优秀的npm生态   |
+  | Runtime             | Node.js      | ^18.0.0 | JavaScript运行时环境 |
+  跨平台支持，丰富的包生态，JSON原生支持    |
+  | CLI Framework       | Commander.js | ^11.0.0 | 命令行参数解析         |
+  简洁易用，TypeScript支持完善，社区活跃 |
+  | HTTP Client         | axios        | ^1.6.0  | API请求客户端        |
+  错误处理完善，拦截器支持，请求重试机制      |
+  | Config Management   | js-yaml      | ^4.1.0  | YAML配置文件解析      |
+  人类友好的配置格式，支持注释           |
+  | Secure Storage      | node-keytar  | ^7.9.0  | 敏感信息安全存储        |
+  系统级密钥存储，跨平台支持            |
+  | Logging             | winston      | ^3.10.0 | 结构化日志记录         |
+  多级日志，文件轮转，灵活配置           |
+  | Concurrency Control | p-limit      | ^5.0.0  | 并发请求控制          |
+  防止API限制，精确控制并发数          |
+  | Progress Display    | cli-progress | ^3.12.0 | 进度条显示           |
+  批量操作进度反馈，用户体验优化          |
+  | Unit Testing        | Jest         | ^29.0.0 | 单元测试框架          |
+  TypeScript支持，丰富的断言库      |
+  | Integration Testing | supertest    | ^6.3.0  | API测试工具         |
+  HTTP请求测试，与Jest集成良好       |
+  | Code Quality        | ESLint       | ^8.50.0 | 代码质量检查          |
+  TypeScript支持，可配置规则       |
+  | Code Formatting     | Prettier     | ^3.0.0  | 代码格式化           |
+  一致的代码风格，自动格式化            |
+  | Build Tool          | tsx          | ^4.0.0  | TypeScript执行器   |
+  开发时快速执行，无需预编译            |
+  | Package Manager     | npm          | ^9.0.0  | 依赖管理和发布         |
+  Node.js标配，npm registry发布 |
+  | Error Handling      | @types/node  | ^20.0.0 | Node.js类型定义     |
+  TypeScript开发必需           |
+
+  关键技术选择说明：
+
+  1. TypeScript + Commander.js组合：提供强类型的CLI开发体验，减少运行时错误
+  2. axios + p-limit：稳定的HTTP客户端配合并发控制，满足批量操作需求
+  3. winston日志系统：企业级日志方案，支持多级别、文件轮转
+  4. node-keytar安全存储：系统级密钥管理，满足企业安全要求
+  5. Jest测试生态：完整的测试解决方案，支持单元和集成测试
+
+  版本策略：
+  - 主要依赖选择LTS版本，确保稳定性
+  - 开发依赖可使用较新版本，提升开发体验
+  - 锁定小版本号，避免意外的breaking changes
+
+  权衡分析：
+  - 选择Commander.js而非yargs：更简洁的API，更好的TypeScript支持
+  - 选择axios而非fetch：更完善的错误处理和拦截器机制
+  - 选择Jest而非Mocha：更好的开箱即用体验和TypeScript集成
+
+  ---
+  1. 继续下一部分（Data Models）
+  2. 调整特定技术选型
+  3. 探讨版本策略和依赖管理
+  4. 深入分析CLI框架选择
+  5. 讨论测试工具组合优化
+  6. 评估性能监控工具需求
+  7. 验证安全相关技术栈
+  8. 分析构建和发布流程技术
+  9. 其他技术栈相关问题
+
+  Select 1-9 or just type your question/feedback:
+
+> 1
+
+⏺ Data Models
+
+  基于PRD需求分析，Polyv CLI工具需要以下核心数据模型：
+
+  PolyvAccount
+
+  Purpose: 管理Polyv开发者账号信息，支持多账号配置
+
+  Key Attributes:
+  - id: string - 账号唯一标识符
+  - name: string - 账号显示名称
+  - appId: string - Polyv应用ID
+  - appSecret: string - 应用密钥（加密存储）
+  - userId: string - 用户ID
+  - environment: string - 所属环境（prod/test）
+  - baseUrl: string - API基础URL
+  - isDefault: boolean - 是否为默认账号
+  - createdAt: Date - 创建时间
+  - lastUsed: Date - 最后使用时间
+
+  TypeScript Interface
+
+  interface PolyvAccount {
+    id: string;
+    name: string;
+    appId: string;
+    appSecret: string; // 实际存储时会加密
+    userId: string;
+    environment: 'prod' | 'test';
+    baseUrl: string;
+    isDefault: boolean;
+    createdAt: Date;
+    lastUsed: Date;
+  }
+
+  Relationships
+
+  - 一个账号属于一个环境
+  - 一个环境可以有多个账号
+  - 只能有一个默认账号（全局）
+
+  ---
+  PolyvEnvironment
+
+  Purpose: 管理不同环境配置（生产、测试环境）
+
+  Key Attributes:
+  - name: string - 环境名称（prod/test）
+  - displayName: string - 环境显示名称
+  - baseUrl: string - 环境API基础URL
+  - description: string - 环境描述
+  - isActive: boolean - 是否激活
+
+  TypeScript Interface
+
+  interface PolyvEnvironment {
+    name: 'prod' | 'test';
+    displayName: string;
+    baseUrl: string;
+    description: string;
+    isActive: boolean;
+  }
+
+  Relationships
+
+  - 一个环境可以关联多个账号
+  - 环境配置影响API请求的目标地址
+
+  ---
+  PolyvChannel
+
+  Purpose: 直播频道信息模型，对应Polyv API返回的频道数据
+
+  Key Attributes:
+  - channelId: string - 频道唯一ID
+  - name: string - 频道名称
+  - description: string - 频道描述
+  - status: string - 频道状态
+  - coverImage: string - 封面图片URL
+  - playUrl: string - 播放地址
+  - accountId: string - 所属账号ID
+  - createdAt: Date - 创建时间
+  - updatedAt: Date - 更新时间
+  - settings: object - 频道配置设置
+
+  TypeScript Interface
+
+  interface PolyvChannel {
+    channelId: string;
+    name: string;
+    description?: string;
+    status: 'active' | 'inactive' | 'deleted';
+    coverImage?: string;
+    playUrl: string;
+    accountId: string;
+    createdAt: Date;
+    updatedAt: Date;
+    settings: PolyvChannelSettings;
+  }
+
+  interface PolyvChannelSettings {
+    allowRecord: boolean;
+    maxViewer: number;
+    isPublic: boolean;
+    [key: string]: any; // 扩展配置
+  }
+
+  Relationships
+
+  - 每个频道属于一个账号
+  - 频道操作历史关联到操作日志
+
+  ---
+  OperationLog
+
+  Purpose: 记录所有CLI操作的详细日志，用于审计和问题排查
+
+  Key Attributes:
+  - id: string - 日志记录唯一ID
+  - timestamp: Date - 操作时间戳
+  - operation: string - 操作类型
+  - accountId: string - 执行操作的账号ID
+  - targetResource: string - 操作目标资源
+  - parameters: object - 操作参数
+  - result: string - 操作结果状态
+  - errorMessage: string - 错误信息（如有）
+  - duration: number - 操作耗时（毫秒）
+
+  TypeScript Interface
+
+  interface OperationLog {
+    id: string;
+    timestamp: Date;
+    operation: 'create' | 'delete' | 'update' | 'query' | 'batch-create' |
+  'batch-delete';
+    accountId: string;
+    targetResource: string; // 如 'channel', 'config'
+    parameters: Record<string, any>;
+    result: 'success' | 'failed' | 'partial';
+    errorMessage?: string;
+    duration: number;
+  }
+
+  Relationships
+
+  - 每条日志关联一个账号
+  - 批量操作可能产生多条相关日志记录
+
+  ---
+  BatchOperation
+
+  Purpose: 批量操作的状态跟踪和进度管理
+
+  Key Attributes:
+  - id: string - 批量操作唯一ID
+  - type: string - 操作类型
+  - accountIds: string[] - 涉及的账号列表
+  - totalCount: number - 总操作数量
+  - completedCount: number - 已完成数量
+  - successCount: number - 成功数量
+  - failedCount: number - 失败数量
+  - status: string - 整体状态
+  - startTime: Date - 开始时间
+  - endTime: Date - 结束时间
+  - results: object[] - 详细结果列表
+
+  TypeScript Interface
+
+  interface BatchOperation {
+    id: string;
+    type: 'batch-create' | 'batch-delete' | 'batch-update' | 'cross-account';
+    accountIds: string[];
+    totalCount: number;
+    completedCount: number;
+    successCount: number;
+    failedCount: number;
+    status: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled';
+    startTime: Date;
+    endTime?: Date;
+    results: BatchOperationResult[];
+  }
+
+  interface BatchOperationResult {
+    resourceId: string;
+    accountId: string;
+    status: 'success' | 'failed';
+    errorMessage?: string;
+    data?: any;
+  }
+
+  Relationships
+
+  - 关联多个账号和操作日志
+  - 支持断点续传功能
+
+  设计决策说明：
+  1. 强类型定义：所有模型都有完整的TypeScript接口，确保类型安全
+  2. 关系设计：清晰的模型间关系，支持多账号和批量操作场景
+  3. 审计追踪：详细的操作日志模型，满足企业级审计需求
+  4. 扩展性：使用Record<string, any>类型支持未来字段扩展
+
+  ---
+  1. 继续下一部分（API Specification）
+  2. 优化数据模型关系设计
+  3. 深入讨论数据验证策略
+  4. 探讨模型序列化/反序列化
+  5. 分析数据存储和缓存策略
+  6. 讨论模型版本兼容性
+  7. 评估数据安全和加密需求
+  8. 验证与PRD业务需求对应
+  9. 其他数据模型相关问题
+
+  Select 1-9 or just type your question/feedback:
+
+> 1
+
+⏺ API Specification
+
+  基于技术栈选择的REST API风格和PRD需求，以下是Polyv CLI工具的API规范：
+
+  REST API Specification
+
+  openapi: 3.0.0
+  info:
+    title: Polyv CLI Internal API Specification
+    version: 1.0.0
+    description: Polyv CLI工具内部API客户端与Polyv OpenAPI的交互规范
+  servers:
+    - url: https://api.polyv.net/live/v3
+      description: Polyv生产环境API
+    - url: https://dev-api.polyv.net/live/v3
+      description: Polyv测试环境API
+
+  components:
+    securitySchemes:
+      PolyvAuth:
+        type: apiKey
+        in: query
+        name: sign
+        description: Polyv签名认证
+
+    schemas:
+      PolyvResponse:
+        type: object
+        properties:
+          code:
+            type: integer
+            description: 响应状态码
+          status:
+            type: string
+            description: 响应状态
+          message:
+            type: string
+            description: 响应消息
+          data:
+            type: object
+            description: 响应数据
+        required:
+          - code
+          - status
+          - message
+
+      Channel:
+        type: object
+        properties:
+          channelId:
+            type: string
+            description: 频道ID
+          name:
+            type: string
+            description: 频道名称
+          description:
+            type: string
+            description: 频道描述
+          status:
+            type: string
+            enum: [active, inactive, deleted]
+          coverImage:
+            type: string
+            description: 封面图片URL
+          playUrl:
+            type: string
+            description: 播放地址
+          createdTime:
+            type: string
+            format: date-time
+          settings:
+            $ref: '#/components/schemas/ChannelSettings'
+
+      ChannelSettings:
+        type: object
+        properties:
+          allowRecord:
+            type: boolean
+            description: 是否允许录制
+          maxViewer:
+            type: integer
+            description: 最大观看人数
+          isPublic:
+            type: boolean
+            description: 是否公开
+
+      BatchOperationRequest:
+        type: object
+        properties:
+          operation:
+            type: string
+            enum: [create, delete, update]
+          items:
+            type: array
+            items:
+              type: object
+          options:
+            type: object
+            properties:
+              concurrency:
+                type: integer
+                default: 5
+                description: 并发数量
+              continueOnError:
+                type: boolean
+                default: true
+                description: 错误时是否继续
+
+  paths:
+    /channels:
+      get:
+        summary: 获取频道列表
+        security:
+          - PolyvAuth: []
+        parameters:
+          - name: page
+            in: query
+            schema:
+              type: integer
+              default: 1
+          - name: pageSize
+            in: query
+            schema:
+              type: integer
+              default: 20
+              maximum: 100
+          - name: status
+            in: query
+            schema:
+              type: string
+              enum: [active, inactive, deleted]
+        responses:
+          '200':
+            description: 成功获取频道列表
+            content:
+              application/json:
+                schema:
+                  allOf:
+                    - $ref: '#/components/schemas/PolyvResponse'
+                    - type: object
+                      properties:
+                        data:
+                          type: object
+                          properties:
+                            contents:
+                              type: array
+                              items:
+                                $ref: '#/components/schemas/Channel'
+                            total:
+                              type: integer
+
+      post:
+        summary: 创建频道
+        security:
+          - PolyvAuth: []
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+                    description: 频道名称
+                  description:
+                    type: string
+                    description: 频道描述
+                  settings:
+                    $ref: '#/components/schemas/ChannelSettings'
+                required:
+                  - name
+        responses:
+          '200':
+            description: 频道创建成功
+            content:
+              application/json:
+                schema:
+                  allOf:
+                    - $ref: '#/components/schemas/PolyvResponse'
+                    - type: object
+                      properties:
+                        data:
+                          $ref: '#/components/schemas/Channel'
+
+    /channels/{channelId}:
+      get:
+        summary: 获取频道详情
+        security:
+          - PolyvAuth: []
+        parameters:
+          - name: channelId
+            in: path
+            required: true
+            schema:
+              type: string
+        responses:
+          '200':
+            description: 成功获取频道详情
+            content:
+              application/json:
+                schema:
+                  allOf:
+                    - $ref: '#/components/schemas/PolyvResponse'
+                    - type: object
+                      properties:
+                        data:
+                          $ref: '#/components/schemas/Channel'
+
+      put:
+        summary: 更新频道信息
+        security:
+          - PolyvAuth: []
+        parameters:
+          - name: channelId
+            in: path
+            required: true
+            schema:
+              type: string
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  settings:
+                    $ref: '#/components/schemas/ChannelSettings'
+        responses:
+          '200':
+            description: 频道更新成功
+
+      delete:
+        summary: 删除频道
+        security:
+          - PolyvAuth: []
+        parameters:
+          - name: channelId
+            in: path
+            required: true
+            schema:
+              type: string
+        responses:
+          '200':
+            description: 频道删除成功
+
+    /channels/batch:
+      post:
+        summary: 批量操作频道
+        security:
+          - PolyvAuth: []
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchOperationRequest'
+              examples:
+                batchCreate:
+                  summary: 批量创建频道
+                  value:
+                    operation: create
+                    items:
+                      - name: "测试频道1"
+                        description: "批量创建的测试频道"
+                      - name: "测试频道2"
+                        description: "批量创建的测试频道"
+                    options:
+                      concurrency: 3
+                batchDelete:
+                  summary: 批量删除频道
+                  value:
+                    operation: delete
+                    items:
+                      - channelId: "123456"
+                      - channelId: "123457"
+                    options:
+                      concurrency: 5
+                      continueOnError: true
+        responses:
+          '200':
+            description: 批量操作响应
+            content:
+              application/json:
+                schema:
+                  allOf:
+                    - $ref: '#/components/schemas/PolyvResponse'
+                    - type: object
+                      properties:
+                        data:
+                          type: object
+                          properties:
+                            operationId:
+                              type: string
+                            total:
+                              type: integer
+                            results:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  index:
+                                    type: integer
+                                  status:
+                                    type: string
+                                    enum: [success, failed]
+                                  data:
+                                    type: object
+                                  error:
+                                    type: string
+
+    /account/info:
+      get:
+        summary: 获取账号信息
+        security:
+          - PolyvAuth: []
+        responses:
+          '200':
+            description: 成功获取账号信息
+            content:
+              application/json:
+                schema:
+                  allOf:
+                    - $ref: '#/components/schemas/PolyvResponse'
+                    - type: object
+                      properties:
+                        data:
+                          type: object
+                          properties:
+                            userId:
+                              type: string
+                            email:
+                              type: string
+                            company:
+                              type: string
+                            quota:
+                              type: object
+                              properties:
+                                channelLimit:
+                                  type: integer
+                                usedChannels:
+                                  type: integer
+
+  security:
+    - PolyvAuth: []
+
+  API设计关键特性：
+
+  1. 统一响应格式：所有API响应都遵循Polyv标准格式（code, status, message, data）
+  2. RESTful设计：资源导向的URL设计，标准HTTP方法
+  3. 批量操作支持：专门的批量端点，支持并发控制
+  4. 分页和过滤：列表接口支持分页和状态过滤
+  5. 错误处理：详细的错误响应和状态码
+
+  认证机制：
+  - 使用Polyv标准签名认证
+  - 每个请求包含签名参数
+  - CLI内部处理签名生成逻辑
+
+  并发控制策略：
+  - 批量操作默认并发数为5
+  - 可通过options参数调整并发数
+  - 支持错误时继续执行其他操作
+
+  API使用示例：
+  # 获取频道列表
+  polyv-cli channel list --account prod-account --page 1 --size 20
+
+  # 创建单个频道
+  polyv-cli channel create --name "测试频道" --account prod-account
+
+  # 批量创建频道
+  polyv-cli channel create-batch --file channels.json --account prod-account
+  --concurrency 3
+
+  # 跨账号批量删除
+  polyv-cli channel delete-batch --channels "123,456,789" --accounts
+  "account1,account2" --force
+
+  ---
+  1. 继续下一部分（Components）
+  2. 深入API认证机制设计
+  3. 优化批量操作API设计
+  4. 探讨API错误处理策略
+  5. 分析API限流和重试机制
+  6. 讨论API版本兼容性
+  7. 评估API性能和缓存策略
+  8. 验证与Polyv OpenAPI对接
+  9. 其他API规范相关问题
+
+  Select 1-9 or just type your question/feedback:
+
+> API文档已经有, 放在docs/api目录下了
+
+⏺ 好的，了解到API文档已经存在于docs/api目录。让我先查看一下现有的API文档，然后调
+  整我们的架构设计以符合实际的API规范。
+
+⏺ List(docs/api)
+  ⎿  Listed 15 paths (ctrl+r to expand)
+
+⏺ Read(docs/api/buildSign.md)
+  ⎿  Read 144 lines (ctrl+r to expand)
+
+⏺ Read(docs/api/channel/create.md)
+  ⎿  Read 209 lines (ctrl+r to expand)
+
+⏺ Read(docs/api/channel/batch_delete_channels.md)
+  ⎿  Read 124 lines (ctrl+r to expand)
+
+⏺ 好的！我已经查看了现有的Polyv
+  API文档。基于实际的API文档，让我更新架构中的API规范部分，以符合真实的Polyv
+  OpenAPI。
+
+  API Specification
+
+  基于现有的Polyv OpenAPI文档，以下是CLI工具将要集成的API规范：
+
+  Polyv OpenAPI Integration Specification
+
+  openapi: 3.0.0
+  info:
+    title: Polyv CLI - Polyv OpenAPI Integration
+    version: 1.0.0
+    description: Polyv CLI工具与Polyv OpenAPI的集成规范，基于实际API文档
+  servers:
+    - url: https://api.polyv.net/live
+      description: Polyv生产环境API
+    - url: https://dev-api.polyv.net/live
+      description: Polyv测试环境API（如果可用）
+
+  components:
+    securitySchemes:
+      PolyvSignature:
+        type: apiKey
+        in: query
+        name: sign
+        description: |
+          Polyv签名认证机制：
+          1. 将所有非空请求参数按key字典顺序排列
+          2. 拼接为 key1value1key2value2...keyNvalueN
+          3. 首尾加上appSecret: appSecret + params + appSecret
+          4. 计算MD5并转大写作为sign值
+
+    parameters:
+      CommonAuth:
+        - name: appId
+          in: query
+          required: true
+          schema:
+            type: string
+          description: 账号appId
+        - name: timestamp
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: 13位毫秒级时间戳，3分钟内有效
+        - name: sign
+          in: query
+          required: true
+          schema:
+            type: string
+          description: 32位大写MD5签名值
+
+    schemas:
+      PolyvResponse:
+        type: object
+        properties:
+          code:
+            type: integer
+            description: 状态码，200为成功
+          status:
+            type: string
+            enum: [success, error]
+            description: 响应状态
+          message:
+            type: string
+            description: 响应描述信息
+          requestId:
+            type: string
+            description: 请求唯一ID
+          success:
+            type: boolean
+            description: 是否成功响应
+          data:
+            type: object
+            description: 响应数据
+          error:
+            type: object
+            description: 错误信息
+
+      ChannelCreateRequest:
+        type: object
+        required:
+          - name
+          - newScene
+          - template
+        properties:
+          name:
+            type: string
+            maxLength: 100
+            description: 直播名称
+          newScene:
+            type: string
+            enum: [topclass, double, train, alone, seminar, guide]
+            description: 直播场景
+          template:
+            type: string
+            enum: [ppt, portrait_ppt, alone, portrait_alone, topclass,
+  portrait_topclass, seminar]
+            description: 直播模板
+          channelPasswd:
+            type: string
+            minLength: 6
+            maxLength: 16
+            description: 讲师登录密码
+          pureRtcEnabled:
+            type: string
+            enum: [Y, N]
+            description: 直播延迟设置
+          type:
+            type: string
+            enum: [normal, transmit, receive]
+            description: 转播类型
+          linkMicLimit:
+            type: integer
+            maximum: 16
+            description: 连麦人数限制
+          startTime:
+            type: integer
+            format: int64
+            description: 开始时间戳
+          endTime:
+            type: integer
+            format: int64
+            description: 结束时间戳
+
+      ChannelCreateResponse:
+        type: object
+        properties:
+          channelId:
+            type: integer
+            description: 频道ID
+          userId:
+            type: string
+            description: POLYV用户ID
+          channelPasswd:
+            type: string
+            description: 讲师登录密码
+          seminarHostPassword:
+            type: string
+            description: 研讨会主持人密码
+          seminarAttendeePassword:
+            type: string
+            description: 研讨会参会人密码
+
+      BatchDeleteRequest:
+        type: object
+        required:
+          - channelIds
+        properties:
+          channelIds:
+            type: array
+            items:
+              type: integer
+            maxItems: 100
+            description: 频道ID列表，每次最多100个
+
+  paths:
+    /v4/channel/create:
+      post:
+        summary: 创建频道
+        description: 根据直播默认模板创建频道
+        parameters:
+          - $ref: '#/components/parameters/CommonAuth'
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChannelCreateRequest'
+              examples:
+                basic_channel:
+                  summary: 基础频道创建
+                  value:
+                    name: "Polyv CLI 测试频道"
+                    newScene: "topclass"
+                    template: "ppt"
+                    pureRtcEnabled: "N"
+                    type: "normal"
+                    linkMicLimit: 6
+        responses:
+          '200':
+            description: 频道创建成功
+            content:
+              application/json:
+                schema:
+                  allOf:
+                    - $ref: '#/components/schemas/PolyvResponse'
+                    - type: object
+                      properties:
+                        data:
+                          $ref: '#/components/schemas/ChannelCreateResponse'
+
+    /v3/channel/basic/batch-delete:
+      post:
+        summary: 批量删除频道
+        description: 批量删除直播频道，全部成功或全部失败
+        parameters:
+          - $ref: '#/components/parameters/CommonAuth'
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchDeleteRequest'
+              examples:
+                batch_delete:
+                  summary: 批量删除示例
+                  value:
+                    channelIds: [2306561, 2306565]
+        responses:
+          '200':
+            description: 批量删除成功
+            content:
+              application/json:
+                schema:
+                  allOf:
+                    - $ref: '#/components/schemas/PolyvResponse'
+                    - type: object
+                      properties:
+                        data:
+                          type: boolean
+                          description: 删除结果
+
+    /v3/channel/basic/info:
+      get:
+        summary: 获取频道详情
+        parameters:
+          - $ref: '#/components/parameters/CommonAuth'
+          - name: channelId
+            in: query
+            required: true
+            schema:
+              type: integer
+        responses:
+          '200':
+            description: 频道详情获取成功
+
+    /v3/channel/basic/list:
+      get:
+        summary: 获取频道列表
+        parameters:
+          - $ref: '#/components/parameters/CommonAuth'
+          - name: page
+            in: query
+            schema:
+              type: integer
+              default: 1
+          - name: pageSize
+            in: query
+            schema:
+              type: integer
+              default: 20
+              maximum: 100
+        responses:
+          '200':
+            description: 频道列表获取成功
+
+  关键集成要点：
+
+  1. 签名机制实现：
+    - 基于实际的MD5签名算法
+    - 按字典序排序参数
+    - appSecret首尾拼接后计算MD5大写
+  2. API版本差异：
+    - 频道创建使用v4接口（较新）
+    - 批量删除使用v3接口（较旧）
+    - 需要适配不同版本的响应格式
+  3. 请求格式：
+    - GET请求：认证参数在URL query中
+    - POST请求：认证参数在URL，业务参数在JSON body中
+    - Content-Type: application/json
+  4. 错误处理策略：
+    - 统一的响应格式（code, status, message）
+    - 批量操作为全成功或全失败模式
+    - 详细的错误代码和描述
+  5. CLI工具适配：
+  // API客户端封装示例
+  class PolyvApiClient {
+    private buildSignature(params: Record<string, any>): string {
+      // 实现签名算法
+    }
+
+    async createChannel(accountId: string, channelData: ChannelCreateRequest) {
+      // 调用v4/channel/create
+    }
+
+    async batchDeleteChannels(accountId: string, channelIds: number[]) {
+      // 调用v3/channel/basic/batch-delete
+    }
+  }
+
+  架构影响：
+  - API客户端需要支持不同版本的接口适配
+  - 签名生成逻辑作为核心安全组件
+  - 错误处理需要解析Polyv特定的错误格式
+  - 批量操作需要处理全成功或全失败的语义
+
+  ---
+  1. 继续下一部分（Components）
+  2. 深入API签名实现细节
+  3. 讨论API版本兼容性策略
+  4. 优化批量操作错误处理
+  5. 分析API限流和重试策略
+  6. 探讨Mock和测试策略
+  7. 验证其他API端点集成
+  8. 讨论API响应数据缓存
+  9. 其他API集成相关问题
+
+  Select 1-9 or just type your question/feedback:
+
+> 1
+
+⏺ Components
+
+  基于架构模式、技术栈和实际Polyv API规范，以下是CLI工具的核心组件设计：
+
+  CLI Command Handler
+
+  Responsibility: 处理命令行输入，解析参数，路由到相应的业务逻辑
+
+  Key Interfaces:
+  - execute(args: string[]): Promise<void> - 命令执行入口
+  - validateArgs(args: ParsedArgs): ValidationResult - 参数验证
+  - showHelp(): void - 帮助信息显示
+
+  Dependencies: ConfigManager, Logger,业务Service层
+
+  Technology Stack:
+  Commander.js作为CLI框架，TypeScript类型安全，支持子命令和参数解析
+
+  ---
+  Config Manager
+
+  Responsibility: 管理多环境、多账号配置，处理敏感信息的安全存储
+
+  Key Interfaces:
+  - loadConfig(): Promise<AppConfig> - 加载完整配置
+  - saveAccount(account: PolyvAccount): Promise<void> - 保存账号配置
+  - getAccount(id: string): Promise<PolyvAccount> - 获取账号信息
+  - validateConfig(): ValidationResult - 配置验证
+
+  Dependencies: FileSystem, node-keytar (安全存储), js-yaml (配置解析)
+
+  Technology Stack:
+  - YAML配置文件存储非敏感信息
+  - node-keytar系统密钥库存储appSecret
+  - 内存缓存提升性能
+
+  ---
+  Polyv API Client
+
+  Responsibility: 封装所有与Polyv OpenAPI的交互，处理签名认证和请求/响应
+
+  Key Interfaces:
+  - createChannel(account: PolyvAccount, data: ChannelCreateRequest): 
+  Promise<Channel>
+  - batchDeleteChannels(account: PolyvAccount, channelIds: number[]): 
+  Promise<boolean>
+  - getChannelList(account: PolyvAccount, options: ListOptions): 
+  Promise<ChannelList>
+  - getChannelDetail(account: PolyvAccount, channelId: number): Promise<Channel>
+
+  Dependencies: axios (HTTP客户端), crypto (签名计算), Logger
+
+  Technology Stack:
+  - axios配置拦截器处理认证和错误
+  - 内置签名算法实现（MD5 + 字典排序）
+  - 支持请求重试和超时配置
+
+  class PolyvApiClient {
+    private buildSignature(params: Record<string, any>, appSecret: string):
+  string {
+      // 1. 过滤空值参数
+      const validParams = Object.entries(params)
+        .filter(([_, value]) => value !== null && value !== undefined && value
+  !== '')
+        .sort(([a], [b]) => a.localeCompare(b)); // 2. 字典排序
+
+      // 3. 拼接key-value
+      const paramString = validParams.map(([key, value]) =>
+  `${key}${value}`).join('');
+
+      // 4. 首尾加appSecret并计算MD5
+      const signString = `${appSecret}${paramString}${appSecret}`;
+      return crypto.createHash('md5').update(signString,
+  'utf8').digest('hex').toUpperCase();
+    }
+  }
+
+  ---
+  Batch Operation Manager
+
+  Responsibility: 管理批量操作的执行、进度跟踪和错误处理
+
+  Key Interfaces:
+  - executeBatchOperation<T>(operation: BatchOperation<T>): 
+  Promise<BatchResult<T>>
+  - trackProgress(operationId: string): Observable<ProgressUpdate>
+  - pauseOperation(operationId: string): Promise<void>
+  - resumeOperation(operationId: string): Promise<void>
+
+  Dependencies: p-limit (并发控制), EventEmitter (进度通知), Logger
+
+  Technology Stack:
+  - p-limit控制并发数量（默认5个）
+  - 事件驱动的进度反馈机制
+  - 支持断点续传和错误恢复
+
+  class BatchOperationManager {
+    private concurrencyLimit = pLimit(5);
+
+    async executeBatchCreate(
+      accounts: PolyvAccount[],
+      channelData: ChannelCreateRequest[]
+    ): Promise<BatchResult> {
+      const operations = this.generateOperations(accounts, channelData);
+      const results = await Promise.allSettled(
+        operations.map(op => this.concurrencyLimit(() =>
+  this.executeOperation(op)))
+      );
+      return this.aggregateResults(results);
+    }
+  }
+
+  ---
+  Cross-Account Coordinator
+
+  Responsibility: 协调跨账号的批量操作，管理多账号并发执行
+
+  Key Interfaces:
+  - executeCrossAccountOperation(accounts: string[], operation: Operation): 
+  Promise<CrossAccountResult>
+  - validateAccountPermissions(accounts: string[]): Promise<ValidationResult>
+  - aggregateResults(accountResults: AccountResult[]): CrossAccountSummary
+
+  Dependencies: BatchOperationManager, PolyvApiClient, Logger
+
+  Technology Stack:
+  - 每个账号独立的操作队列
+  - 账号级别的错误隔离
+  - 统一的结果聚合和报告
+
+  ---
+  Progress Reporter
+
+  Responsibility: 提供实时的操作进度反馈和用户界面更新
+
+  Key Interfaces:
+  - startProgress(total: number, description: string): ProgressBar
+  - updateProgress(current: number, message?: string): void
+  - completeProgress(summary: OperationSummary): void
+
+  Dependencies: cli-progress, EventEmitter
+
+  Technology Stack:
+  - cli-progress提供终端进度条
+  - 支持多种进度显示格式
+  - 实时速度和剩余时间估算
+
+  class ProgressReporter {
+    private progressBar: SingleBar;
+
+    startBatchProgress(total: number, operation: string) {
+      this.progressBar = new SingleBar({
+        format: `${operation} |{bar}| {percentage}% | {value}/{total} | 速度: 
+  {rate}/s | ETA: {eta}s`,
+        barCompleteChar: '\u2588',
+        barIncompleteChar: '\u2591',
+      });
+      this.progressBar.start(total, 0);
+    }
+  }
+
+  ---
+  Logger Service
+
+  Responsibility: 结构化日志记录，支持多级别和文件轮转
+
+  Key Interfaces:
+  - info(message: string, meta?: object): void
+  - error(message: string, error?: Error, meta?: object): void
+  - audit(operation: string, details: AuditDetails): void
+
+  Dependencies: winston, file system
+
+  Technology Stack:
+  - winston多传输器配置
+  - 文件轮转（10MB单文件，保留7天）
+  - JSON格式结构化日志
+
+  ---
+  Error Handler
+
+  Responsibility: 统一的错误处理、重试逻辑和用户友好的错误提示
+
+  Key Interfaces:
+  - handleApiError(error: AxiosError): ProcessedError
+  - shouldRetry(error: ProcessedError): boolean
+  - getUserFriendlyMessage(error: ProcessedError): string
+
+  Dependencies: Logger, i18n (可选)
+
+  Technology Stack:
+  - 错误分类和标准化处理
+  - 指数退避重试策略
+  - 用户友好的错误消息映射
+
+  Component Diagrams
+
+  graph TB
+      CLI[CLI Command Handler] --> Config[Config Manager]
+      CLI --> Batch[Batch Operation Manager]
+      CLI --> CrossAccount[Cross-Account Coordinator]
+
+      Config --> KeyStore[System Keystore<br/>node-keytar]
+      Config --> FileSystem[YAML Config Files]
+
+      Batch --> API[Polyv API Client]
+      Batch --> Progress[Progress Reporter]
+      CrossAccount --> API
+
+      API --> HTTP[axios HTTP Client]
+      API --> Signature[MD5 Signature Engine]
+
+      Batch --> Logger[Logger Service]
+      API --> ErrorHandler[Error Handler]
+      ErrorHandler --> Logger
+
+      Progress --> Terminal[CLI Progress Bar]
+      Logger --> FileSystem
+
+      subgraph "External Dependencies"
+          Polyv[Polyv OpenAPI]
+          System[System Keystore]
+      end
+
+      HTTP --> Polyv
+      KeyStore --> System
+
+  架构决策说明：
+
+  1. 分层架构：CLI层 → 业务逻辑层 → API客户端层 → 外部服务层
+  2. 关注点分离：配置管理、API通信、批量操作、进度反馈各自独立
+  3. 错误隔离：每个组件有独立的错误处理边界
+  4. 可测试性：所有组件都有清晰的接口，便于单元测试和Mock
+  5. 扩展性：插件化的命令处理器，易于添加新功能
+
+  ---
+  1. 继续下一部分（External APIs）
+  2. 深入组件间通信机制
+  3. 讨论组件的测试策略
+  4. 优化错误处理组件设计
+  5. 分析并发控制组件
+  6. 探讨配置管理安全性
+  7. 评估组件性能影响
+  8. 验证组件职责划分
+  9. 其他组件设计相关问题
+
+  Select 1-9 or just type your question/feedback:
+
+> 1
+
+⏺ External APIs
+
+  基于PRD需求和组件设计分析，Polyv CLI工具需要集成以下外部API服务：
+
+  Polyv Live OpenAPI
+
+  - Purpose: 核心业务功能，提供直播频道管理的所有操作
+  - Documentation: 已存在于docs/api目录，包含完整的接口文档
+  - Base URL(s):
+    - 生产环境：https://api.polyv.net/live
+    - 测试环境：https://dev-api.polyv.net/live (如果可用)
+  - Authentication: 自定义签名认证（MD5 + 字典排序 + appSecret）
+  - Rate Limits: 接口调用有频率限制，具体限制需参考Polyv文档
+
+  Key Endpoints Used:
+  - POST /v4/channel/create - 创建单个频道
+  - POST /v3/channel/basic/batch-delete - 批量删除频道
+  - GET /v3/channel/basic/list - 获取频道列表
+  - GET /v3/channel/basic/info - 获取频道详情
+  - PUT /v3/channel/basic/update - 更新频道信息
+  - GET /v3/account/info - 获取账号信息和配额
+
+  Integration Notes:
+  - 需要处理v3和v4接口版本差异
+  - 批量删除为全成功或全失败模式
+  - 签名算法复杂，需要精确实现
+  - 支持生产和测试环境切换
+
+  ---
+  System Keystore APIs
+
+  - Purpose: 安全存储敏感信息（appSecret等）
+  - Documentation: node-keytar library documentation
+  - Base URL(s): 本地系统密钥库服务
+  - Authentication: 系统级认证，基于用户登录凭证
+  - Rate Limits: 无网络限制，但有系统级访问控制
+
+  Key Endpoints Used:
+  - keytar.setPassword(service, account, password) - 存储密钥
+  - keytar.getPassword(service, account) - 获取密钥
+  - keytar.deletePassword(service, account) - 删除密钥
+  - keytar.findCredentials(service) - 查找凭证
+
+  Integration Notes:
+  - 跨平台兼容性（Windows Credential Store, macOS Keychain, Linux Secret
+  Service）
+  - 错误处理需要考虑权限不足的情况
+  - 服务名称使用 polyv-cli 标识符
+  - 账号名称使用配置中的账号ID
+
+  ---
+  npm Registry API (Optional)
+
+  - Purpose: 版本检查和自动更新提醒功能
+  - Documentation: https://docs.npmjs.com/misc/registry
+  - Base URL(s): https://registry.npmjs.org
+  - Authentication: 无需认证（公开读取）
+  - Rate Limits: npm registry标准限制
+
+  Key Endpoints Used:
+  - GET /polyv-cli - 获取包的最新版本信息
+
+  Integration Notes:
+  - 仅用于版本检查，非核心功能
+  - 网络失败时静默处理，不影响主要功能
+  - 可配置禁用版本检查
+
+  ---
+  File System API
+
+  - Purpose: 配置文件管理、日志存储、模板文件处理
+  - Documentation: Node.js fs module documentation
+  - Base URL(s): 本地文件系统路径
+  - Authentication: 文件系统权限控制
+  - Rate Limits: 无网络限制，受磁盘I/O性能限制
+
+  Key Endpoints Used:
+  - fs.readFile/writeFile - 配置文件读写
+  - fs.mkdir/rmdir - 目录管理
+  - fs.createWriteStream - 日志文件写入
+  - fs.watch - 配置文件变化监控
+
+  Integration Notes:
+  - 需要处理权限不足的情况
+  - 配置文件路径：~/.polyv-cli/config.yaml
+  - 日志文件路径：~/.polyv-cli/logs/operations.log
+  - 支持配置文件的原子性写入
+
+  ---
+  Terminal/Console API
+
+  - Purpose: 用户交互、进度显示、输出格式化
+  - Documentation: Node.js process, readline modules
+  - Base URL(s): 标准输入输出流
+  - Authentication: 无需认证
+  - Rate Limits: 无限制
+
+  Key Endpoints Used:
+  - process.stdout.write - 标准输出
+  - process.stderr.write - 错误输出
+  - process.stdin - 标准输入
+  - readline.createInterface - 交互式输入
+
+  Integration Notes:
+  - 支持颜色输出（chalk.js）
+  - 进度条显示（cli-progress）
+  - 表格格式输出（cli-table3）
+  - 支持管道和重定向
+
+  ---
+  Integration Architecture:
+
+  // 外部API集成架构示例
+  interface ExternalApiConfig {
+    polyv: {
+      baseUrl: string;
+      timeout: number;
+      retryCount: number;
+    };
+    keystore: {
+      serviceName: string;
+    };
+    npm: {
+      enabled: boolean;
+      checkInterval: number;
+    };
+  }
+
+  class ExternalApiManager {
+    private polyvClient: PolyvApiClient;
+    private keystoreClient: KeystoreClient;
+    private npmClient: NpmClient;
+
+    constructor(config: ExternalApiConfig) {
+      this.polyvClient = new PolyvApiClient(config.polyv);
+      this.keystoreClient = new KeystoreClient(config.keystore);
+      this.npmClient = new NpmClient(config.npm);
+    }
+
+    async checkConnectivity(): Promise<ConnectivityReport> {
+      const results = await Promise.allSettled([
+        this.polyvClient.testConnection(),
+        this.keystoreClient.testAccess(),
+        this.npmClient.checkVersions(),
+      ]);
+
+      return this.aggregateConnectivityResults(results);
+    }
+  }
+
+  错误处理策略：
+  - Polyv API错误： 重试3次，指数退避，详细错误映射
+  - Keystore错误： 权限检查，降级到文件存储（加密）
+  - npm API错误： 静默失败，不影响主功能
+  - 文件系统错误： 权限检查，创建必要目录
+  - 终端API错误： 降级到基础输出格式
+
+  性能优化：
+  - Polyv API请求使用HTTP连接池
+  - Keystore操作结果内存缓存
+  - 文件系统操作异步处理
+  - 批量API调用的并发控制
+
+  安全考虑：
+  - appSecret仅存储在系统密钥库中
+  - 网络请求使用HTTPS
+  - 配置文件不包含敏感信息
+  - 日志文件不记录敏感数据
+
+  ---
+  1. 继续下一部分（Core Workflows）2. 深入Polyv API集成细节
+  3. 讨论外部依赖的容错机制
+  4. 优化API调用性能策略
+  5. 分析安全存储最佳实践
+  6. 探讨离线功能支持
+  7. 评估外部API监控需求
+  8. 验证跨平台兼容性
+  9. 其他外部API集成问题
+
+  Select 1-9 or just type your question/feedback:
+
+> 1
+
+⏺ Core Workflows
+
+  使用序列图展示Polyv CLI工具的关键用户流程，包括正常流程和错误处理路径：
+
+  用户配置账号工作流
+
+  sequenceDiagram
+      participant User
+      participant CLI as CLI Handler
+      participant Config as Config Manager
+      participant Keystore as System Keystore
+      participant Polyv as Polyv API
+
+      User->>CLI: polyv-cli config add-account
+      CLI->>CLI: 解析命令参数
+      CLI->>User: 提示输入账号信息
+      User->>CLI: 输入 appId, appSecret, userId
+      CLI->>Config: validateAccountData()
+      Config->>CLI: 验证结果
+
+      alt 验证通过
+          CLI->>Keystore: 安全存储 appSecret
+          Keystore->>CLI: 存储成功
+          CLI->>Polyv: 测试API连接
+          Polyv->>CLI: 连接测试响应
+
+          alt API连接成功
+              CLI->>Config: saveAccountConfig()
+              Config->>CLI: 保存成功
+              CLI->>User: ✅ 账号配置成功
+          else API连接失败
+              CLI->>Keystore: 删除已存储的密钥
+              CLI->>User: ❌ API连接失败，请检查密钥
+          end
+      else 验证失败
+          CLI->>User: ❌ 输入数据格式错误
+      end
+
+  ---
+  单个频道创建工作流
+
+  sequenceDiagram
+      participant User
+      participant CLI as CLI Handler
+      participant Config as Config Manager
+      participant API as Polyv API Client
+      participant Polyv as Polyv API
+      participant Logger as Logger Service
+
+      User->>CLI: polyv-cli channel create --name "测试频道" --account prod
+      CLI->>Config: getAccount("prod")
+      Config->>CLI: 账号配置信息
+
+      alt 账号存在且有效
+          CLI->>API: createChannel(account, channelData)
+          API->>API: buildSignature(params, appSecret)
+          API->>Polyv: POST /v4/channel/create
+          Polyv->>API: HTTP Response
+
+          alt 创建成功 (200)
+              API->>CLI: 频道创建结果
+              CLI->>Logger: 记录操作成功日志
+              CLI->>User: ✅ 频道创建成功<br/>频道ID: 123456
+          else 创建失败 (4xx/5xx)
+              API->>API: 解析错误响应
+              API->>CLI: 错误信息
+              CLI->>Logger: 记录操作失败日志
+              CLI->>User: ❌ 创建失败: 权限不足
+          end
+      else 账号不存在
+          CLI->>User: ❌ 账号 'prod' 未找到，请先配置
+      end
+
+  ---
+  批量频道创建工作流
+
+  sequenceDiagram
+      participant User
+      participant CLI as CLI Handler
+      participant Batch as Batch Manager
+      participant Progress as Progress Reporter
+      participant API as Polyv API Client
+      participant Polyv as Polyv API
+
+      User->>CLI: polyv-cli channel create-batch --file channels.csv --account
+  prod
+      CLI->>CLI: 解析CSV文件
+      CLI->>Batch: executeBatchCreate(account, channelList)
+      Batch->>Progress: startProgress(total=10, "创建频道")
+
+      loop 对每个频道（并发控制：5个）
+          Batch->>API: createChannel(account, channelData)
+          API->>Polyv: POST /v4/channel/create
+
+          alt 单个创建成功
+              Polyv->>API: 成功响应
+              API->>Batch: 创建结果
+              Batch->>Progress: updateProgress(+1, "已完成频道X")
+          else 单个创建失败
+              Polyv->>API: 错误响应
+              API->>Batch: 错误信息
+              Batch->>Progress: updateProgress(+1, "频道X创建失败")
+              Note over Batch: 继续处理其他频道（不中断）
+          end
+      end
+
+      Batch->>Progress: completeProgress(summary)
+      Batch->>CLI: 批量操作结果
+      CLI->>User: 📊 批量创建完成<br/>成功: 8/10, 失败: 2/10<br/>详细报告已保存
+
+  ---
+  跨账号批量删除工作流
+
+  sequenceDiagram
+      participant User
+      participant CLI as CLI Handler
+      participant CrossAccount as Cross-Account Coordinator
+      participant Batch as Batch Manager
+      participant API as Polyv API Client
+      participant Polyv as Polyv API
+
+      User->>CLI: polyv-cli channel delete-batch --channels "123,456" --accounts
+   "prod,test" --force
+      CLI->>CrossAccount: executeCrossAccountOperation(accounts,
+  deleteOperation)
+
+      par 账号prod处理
+          CrossAccount->>Batch: batchDelete(prodAccount, [123,456])
+          Batch->>API: batchDeleteChannels(prodAccount, [123,456])
+          API->>Polyv: POST /v3/channel/basic/batch-delete
+
+          alt prod账号删除成功
+              Polyv->>API: 全部删除成功
+              API->>Batch: 删除结果
+              Batch->>CrossAccount: prod账号结果: 成功
+          else prod账号删除失败
+              Polyv->>API: 删除失败（全部失败）
+              API->>Batch: 错误信息
+              Batch->>CrossAccount: prod账号结果: 失败
+          end
+      and 账号test处理
+          CrossAccount->>Batch: batchDelete(testAccount, [123,456])
+          Batch->>API: batchDeleteChannels(testAccount, [123,456])
+          API->>Polyv: POST /v3/channel/basic/batch-delete
+
+          alt test账号删除成功
+              Polyv->>API: 全部删除成功
+              API->>Batch: 删除结果
+              Batch->>CrossAccount: test账号结果: 成功
+          else test账号删除失败
+              Polyv->>API: 删除失败
+              API->>Batch: 错误信息
+              Batch->>CrossAccount: test账号结果: 失败
+          end
+      end
+
+      CrossAccount->>CrossAccount: aggregateResults()
+      CrossAccount->>CLI: 跨账号操作汇总
+      CLI->>User: 📊 跨账号批量删除完成<br/>prod账号: ✅
+  2个频道删除成功<br/>test账号: ❌ 删除失败 - API权限不足
+
+  ---
+  错误处理和重试工作流
+
+  sequenceDiagram
+      participant CLI as CLI Handler
+      participant API as Polyv API Client
+      participant ErrorHandler as Error Handler
+      participant Polyv as Polyv API
+
+      CLI->>API: createChannel(account, data)
+      API->>Polyv: HTTP Request
+
+      alt 网络超时/连接失败
+          Polyv-->>API: 连接超时
+          API->>ErrorHandler: handleNetworkError()
+          ErrorHandler->>ErrorHandler: shouldRetry() -> true
+          ErrorHandler->>API: 等待2秒后重试
+
+          API->>Polyv: 重试请求
+          alt 重试成功
+              Polyv->>API: 成功响应
+              API->>CLI: 操作成功
+          else 重试失败（3次后）
+              Polyv-->>API: 仍然超时
+              API->>ErrorHandler: 标记为最终失败
+              ErrorHandler->>CLI: 网络错误，请检查连接
+          end
+
+      else API限流 (429)
+          Polyv->>API: 429 Too Many Requests
+          API->>ErrorHandler: handleRateLimitError()
+          ErrorHandler->>ErrorHandler: 解析Retry-After头
+          ErrorHandler->>API: 等待30秒后重试
+          API->>Polyv: 重试请求
+          Polyv->>API: 成功响应
+          API->>CLI: 操作成功
+
+      else 业务逻辑错误 (400)
+          Polyv->>API: 400 Bad Request
+          API->>ErrorHandler: handleBusinessError()
+          ErrorHandler->>ErrorHandler: shouldRetry() -> false
+          ErrorHandler->>CLI: 参数错误，不支持重试
+      end
+
+  ---
+  配置文件损坏恢复工作流
+
+  sequenceDiagram
+      participant User
+      participant CLI as CLI Handler
+      participant Config as Config Manager
+      participant Backup as Backup Manager
+      participant Keystore as System Keystore
+
+      User->>CLI: polyv-cli channel list
+      CLI->>Config: loadConfig()
+      Config->>Config: 解析配置文件
+
+      alt 配置文件损坏
+          Config->>CLI: 配置加载失败
+          CLI->>User: ⚠️ 配置文件损坏，尝试恢复中...
+          CLI->>Backup: searchBackupConfigs()
+
+          alt 找到备份配置
+              Backup->>CLI: 可用备份列表
+              CLI->>User: 📁 找到以下备份配置:<br/>1.
+  config.backup.20250820<br/>2. config.backup.20250819<br/>选择要恢复的版本:
+              User->>CLI: 选择: 1
+              CLI->>Backup: restoreFromBackup("20250820")
+              Backup->>Config: 恢复配置文件
+              Config->>CLI: 配置恢复成功
+              CLI->>User: ✅ 配置已恢复，请重新执行命令
+
+          else 无备份配置
+              CLI->>User: ❌ 未找到备份，需要重新初始化
+              CLI->>User: 💡 运行 'polyv-cli config init' 重新配置
+
+              alt 密钥库中存在账号信息
+                  CLI->>Keystore: 查找存储的账号
+                  Keystore->>CLI: 返回账号列表
+                  CLI->>User: 📋 系统中发现以下账号密钥:<br/>是否重新生成配置?
+  (y/n)
+                  User->>CLI: y
+                  CLI->>Config: regenerateConfigFromKeystore()
+                  Config->>CLI: 配置重建完成
+              end
+          end
+      end
+
+  工作流设计关键特性：
+
+  1. 错误隔离：单个操作失败不影响批量操作的其他部分
+  2. 进度透明：所有长时间操作都提供实时进度反馈
+  3. 智能重试：根据错误类型决定是否重试和重试策略
+  4. 数据恢复：配置损坏时的自动恢复机制
+  5. 跨账号协调：多账号操作的并发执行和结果聚合
+  6. 用户友好：清晰的错误提示和操作指导
+
+  ---
+  1. 继续下一部分（Database Schema）
+  2. 深入分析批量操作的断点续传
+  3. 讨论错误恢复策略优化
+  4. 探讨工作流的监控和日志
+  5. 优化跨账号操作的性能
+  6. 分析用户交互体验改进
+  7. 评估工作流的可测试性
+  8. 验证异常场景的处理
+  9. 其他核心工作流问题
+
+  Select 1-9 or just type your question/feedback:
+
+> 1
+
+⏺ Database Schema
+
+  由于Polyv CLI是一个命令行工具，不需要传统的数据库，但需要本地数据存储来管理配
+  置、缓存和日志。以下是本地存储的数据结构设计：
+
+  配置文件结构 (~/.polyv-cli/config.yaml)
+
+  # Polyv CLI 配置文件
+  version: "1.0"
+  lastUpdated: "2025-08-20T10:30:00Z"
+
+  # 全局设置
+  global:
+    defaultAccount: "prod-main"
+    defaultEnvironment: "prod"
+    logLevel: "info"
+    maxConcurrency: 5
+    requestTimeout: 30000
+    enableVersionCheck: true
+
+  # 环境配置
+  environments:
+    prod:
+      name: "production"
+      displayName: "生产环境"
+      baseUrl: "https://api.polyv.net/live"
+      description: "Polyv生产环境API"
+      isActive: true
+    test:
+      name: "test"
+      displayName: "测试环境"
+      baseUrl: "https://dev-api.polyv.net/live"
+      description: "Polyv测试环境API"
+      isActive: true
+
+  # 账号配置 (敏感信息存储在系统密钥库中)
+  accounts:
+    - id: "prod-main"
+      name: "生产主账号"
+      appId: "frlr1zazn3"
+      userId: "1b448be323"
+      environment: "prod"
+      isDefault: true
+      createdAt: "2025-08-20T09:00:00Z"
+      lastUsed: "2025-08-20T10:25:00Z"
+      # appSecret 存储在系统密钥库中
+    - id: "test-account"
+      name: "测试账号"
+      appId: "test123abc"
+      userId: "testuser456"
+      environment: "test"
+      isDefault: false
+      createdAt: "2025-08-20T09:15:00Z"
+      lastUsed: "2025-08-19T16:30:00Z"
+
+  # CLI使用统计
+  usage:
+    totalCommands: 156
+    lastCommand: "channel create-batch"
+    commandStats:
+      "channel create": 45
+      "channel delete": 23
+      "channel create-batch": 12
+      "channel list": 76
+
+  # 缓存设置
+  cache:
+    enabled: true
+    ttl: 300 # 5分钟
+    maxEntries: 1000
+
+  系统密钥库存储结构 (node-keytar)
+
+  // 密钥库存储格式
+  interface KeystoreEntry {
+    service: "polyv-cli";
+    account: string; // 账号ID，如 "prod-main"
+    password: string; // JSON字符串，包含敏感信息
+  }
+
+  // 存储的敏感信息结构
+  interface StoredCredentials {
+    appSecret: string;
+    createdAt: string;
+    encryptionVersion: number; // 用于未来的加密升级
+  }
+
+  // 使用示例
+  /*
+  Service: "polyv-cli"
+  Account: "prod-main"
+  Password: '{"appSecret":"fsq2k5weced1h8vui657xtdva66whf0g","createdAt":"2025-0
+  8-20T09:00:00Z","encryptionVersion":1}'
+  */
+
+  操作日志文件结构 (~/.polyv-cli/logs/operations.log)
+
+  {
+    "timestamp": "2025-08-20T10:30:15.123Z",
+    "level": "info",
+    "operation": "channel-create",
+    "message": "频道创建成功",
+    "accountId": "prod-main",
+    "targetResource": "channel",
+    "requestId": "847f0716fa76461baf8979aaa4415dc3",
+    "parameters": {
+      "name": "测试频道",
+      "newScene": "topclass",
+      "template": "ppt"
+    },
+    "result": {
+      "status": "success",
+      "channelId": 2614804,
+      "duration": 1250
+    },
+    "meta": {
+      "cliVersion": "1.0.0",
+      "environment": "prod",
+      "command": "polyv-cli channel create --name '测试频道' --account 
+  prod-main"
+    }
+  }
+
+  {
+    "timestamp": "2025-08-20T10:32:45.678Z",
+    "level": "info",
+    "operation": "batch-create",
+    "message": "批量创建频道完成",
+    "accountId": "prod-main",
+    "targetResource": "channels",
+    "requestId": "batch-op-uuid-12345",
+    "parameters": {
+      "totalCount": 10,
+      "concurrency": 5,
+      "sourceFile": "channels.csv"
+    },
+    "result": {
+      "status": "partial",
+      "successCount": 8,
+      "failedCount": 2,
+      "duration": 15420,
+      "failures": [
+        {"index": 3, "error": "名称重复"},
+        {"index": 7, "error": "权限不足"}
+      ]
+    }
+  }
+
+  {
+    "timestamp": "2025-08-20T10:35:20.456Z",
+    "level": "error",
+    "operation": "channel-delete",
+    "message": "频道删除失败",
+    "accountId": "prod-main",
+    "targetResource": "channel",
+    "requestId": "error-req-67890",
+    "parameters": {
+      "channelId": 2614805
+    },
+    "result": {
+      "status": "failed",
+      "errorCode": "PERMISSION_DENIED",
+      "errorMessage": "权限不足，无法删除频道",
+      "duration": 800
+    },
+    "error": {
+      "stack": "Error: API request failed...",
+      "httpStatus": 403,
+      "polyvErrorCode": 20003
+    }
+  }
+
+  缓存文件结构 (~/.polyv-cli/cache/)
+
+  // 频道列表缓存 (cache/channels-{accountId}-{hash}.json)
+  interface ChannelListCache {
+    timestamp: string;
+    ttl: number; // 秒
+    accountId: string;
+    queryHash: string; // 查询参数的hash
+    data: {
+      channels: Channel[];
+      total: number;
+      page: number;
+      pageSize: number;
+    };
+  }
+
+  // 账号信息缓存 (cache/account-{accountId}.json)
+  interface AccountInfoCache {
+    timestamp: string;
+    ttl: number;
+    accountId: string;
+    data: {
+      userId: string;
+      email: string;
+      company: string;
+      quota: {
+        channelLimit: number;
+        usedChannels: number;
+        remainingChannels: number;
+      };
+    };
+  }
+
+  批量操作状态文件 (~/.polyv-cli/operations/)
+
+  // 批量操作状态文件 (operations/batch-{operationId}.json)
+  interface BatchOperationState {
+    operationId: string;
+    type: "batch-create" | "batch-delete" | "batch-update" | "cross-account";
+    status: "pending" | "running" | "completed" | "failed" | "cancelled";
+    accountIds: string[];
+    createdAt: string;
+    startedAt?: string;
+    completedAt?: string;
+
+    // 进度信息
+    progress: {
+      total: number;
+      completed: number;
+      successful: number;
+      failed: number;
+      current?: number; // 当前处理的索引
+    };
+
+    // 操作参数
+    parameters: {
+      concurrency: number;
+      continueOnError: boolean;
+      sourceData: any[]; // 原始操作数据
+    };
+
+    // 结果记录
+    results: Array<{
+      index: number;
+      accountId?: string;
+      resourceId?: string;
+      status: "success" | "failed" | "pending";
+      data?: any;
+      error?: string;
+      timestamp: string;
+    }>;
+
+    // 错误汇总
+    errorSummary: {
+      networkErrors: number;
+      permissionErrors: number;
+      businessErrors: number;
+      unknownErrors: number;
+    };
+  }
+
+  配置备份结构 (~/.polyv-cli/backups/)
+
+  # config.backup.20250820-103000.yaml
+  # 完整的配置文件备份，包含创建时间戳
+  backupInfo:
+    originalFile: "config.yaml"
+    createdAt: "2025-08-20T10:30:00Z"
+    reason: "auto-backup-before-update"
+    cliVersion: "1.0.0"
+
+  # 原始配置内容
+  version: "1.0"
+  lastUpdated: "2025-08-20T10:25:00Z"
+  # ... 完整的配置文件内容
+
+  数据访问层 TypeScript 接口
+
+  // 配置数据访问
+  interface ConfigRepository {
+    load(): Promise<AppConfig>;
+    save(config: AppConfig): Promise<void>;
+    backup(reason: string): Promise<string>; // 返回备份文件名
+    restore(backupFile: string): Promise<void>;
+    validate(config: AppConfig): ValidationResult;
+  }
+
+  // 凭证数据访问
+  interface CredentialRepository {
+    store(accountId: string, credentials: StoredCredentials): Promise<void>;
+    retrieve(accountId: string): Promise<StoredCredentials>;
+    delete(accountId: string): Promise<void>;
+    list(): Promise<string[]>; // 返回账号ID列表
+  }
+
+  // 缓存数据访问
+  interface CacheRepository {
+    get<T>(key: string): Promise<T | null>;
+    set<T>(key: string, value: T, ttl: number): Promise<void>;
+    delete(key: string): Promise<void>;
+    clear(): Promise<void>;
+    prune(): Promise<void>; // 清理过期缓存
+  }
+
+  // 日志数据访问
+  interface LogRepository {
+    write(logEntry: OperationLog): Promise<void>;
+    query(filters: LogQueryFilters): Promise<OperationLog[]>;
+    rotate(): Promise<void>; // 日志轮转
+    cleanup(olderThan: Date): Promise<void>; // 清理旧日志
+  }
+
+  // 批量操作状态数据访问
+  interface BatchOperationRepository {
+    create(operation: BatchOperationState): Promise<void>;
+    update(operationId: string, updates: Partial<BatchOperationState>):
+  Promise<void>;
+    get(operationId: string): Promise<BatchOperationState | null>;
+    list(status?: string): Promise<BatchOperationState[]>;
+    delete(operationId: string): Promise<void>;
+  }
+
+  数据存储设计决策：
+
+  1. 配置文件使用YAML：人类友好，支持注释，易于手动编辑
+  2. 敏感信息分离存储：appSecret等存储在系统密钥库中
+  3. 结构化日志：JSON格式便于搜索和分析
+  4. 缓存机制：减少API调用，提升性能
+  5. 操作状态持久化：支持断点续传和故障恢复
+  6. 自动备份：配置文件修改前自动备份
+
+  数据安全措施：
+  - 敏感信息存储在系统级密钥库
+  - 配置文件权限设置为用户只读（600）
+  - 日志文件不记录敏感信息
+  - 定期清理过期缓存和临时文件
+
+  ---
+  1. 继续下一部分（Frontend Architecture）
+  2. 深入数据加密和安全存储
+  3. 讨论数据备份和恢复策略
+  4. 优化缓存机制设计
+  5. 分析日志轮转和清理策略
+  6. 探讨数据迁移和版本兼容
+  7. 评估数据存储性能优化
+  8. 验证跨平台文件路径处理
+  9. 其他数据存储相关问题
+
+  Select 1-9 or just type your question/feedback:
+
+> 1
+
+⏺ Frontend Architecture
+
+  由于Polyv CLI是一个纯命令行工具，没有传统的Web前端界面，但CLI本身就是用户界面
+  层。以下是CLI用户界面架构的详细设计：
+
+  CLI界面组件架构
+
+  Command Interface Layer
+
+  Responsibility: 命令行参数解析、命令路由和用户输入处理
+
+  // CLI命令接口架构
+  interface CommandInterface {
+    name: string;
+    description: string;
+    aliases?: string[];
+    options: CommandOption[];
+    subcommands?: CommandInterface[];
+    handler: CommandHandler;
+  }
+
+  // 命令组织结构
+  const CLI_STRUCTURE = {
+    'polyv-cli': {
+      commands: {
+        'config': {
+          subcommands: ['init', 'add-account', 'list', 'remove', 'set-default'],
+          options: ['--format', '--verbose']
+        },
+        'channel': {
+          subcommands: ['create', 'delete', 'update', 'list', 'show',
+  'create-batch', 'delete-batch'],
+          options: ['--account', '--env', '--format', '--force', '--dry-run']
+        },
+        'test': {
+          subcommands: ['connection'],
+          options: ['--account', '--all']
+        }
+      },
+      globalOptions: ['--help', '--version', '--verbose', '--quiet', '--config']
+    }
+  };
+
+  Output Formatting Layer
+
+  Responsibility: 格式化输出显示，支持多种输出格式
+
+  // 输出格式化组件
+  class OutputFormatter {
+    // 表格格式输出
+    formatTable(data: any[], columns: string[]): string {
+      const table = new Table({
+        head: columns,
+        style: {
+          head: ['cyan'],
+          border: ['grey']
+        }
+      });
+
+      data.forEach(row => {
+        table.push(columns.map(col => row[col] || ''));
+      });
+
+      return table.toString();
+    }
+
+    // JSON格式输出
+    formatJson(data: any, pretty: boolean = true): string {
+      return pretty ? JSON.stringify(data, null, 2) : JSON.stringify(data);
+    }
+
+    // 列表格式输出
+    formatList(items: any[], labelField: string): string {
+      return items.map((item, index) =>
+        `${index + 1}. ${item[labelField]}`
+      ).join('\n');
+    }
+  }
+
+  Interactive Input Layer
+
+  Responsibility: 处理用户交互输入、确认提示和参数收集
+
+  // 交互式输入组件
+  class InteractiveInput {
+    // 文本输入
+    async prompt(message: string, defaultValue?: string): Promise<string> {
+      const rl = readline.createInterface({
+        input: process.stdin,
+        output: process.stdout
+      });
+
+      return new Promise((resolve) => {
+        const promptMessage = defaultValue
+          ? `${message} (${defaultValue}): `
+          : `${message}: `;
+
+        rl.question(promptMessage, (answer) => {
+          rl.close();
+          resolve(answer.trim() || defaultValue || '');
+        });
+      });
+    }
+
+    // 密码输入（隐藏显示）
+    async promptPassword(message: string): Promise<string> {
+      return new Promise((resolve) => {
+        process.stdout.write(`${message}: `);
+        process.stdin.setRawMode(true);
+        process.stdin.resume();
+
+        let password = '';
+        process.stdin.on('data', (char) => {
+          char = char.toString();
+
+          if (char === '\n' || char === '\r' || char === '\u0004') {
+            process.stdin.setRawMode(false);
+            process.stdin.pause();
+            process.stdout.write('\n');
+            resolve(password);
+          } else if (char === '\u0003') {
+            process.exit();
+          } else if (char === '\u007f') { // Backspace
+            if (password.length > 0) {
+              password = password.slice(0, -1);
+              process.stdout.write('\b \b');
+            }
+          } else {
+            password += char;
+            process.stdout.write('*');
+          }
+        });
+      });
+    }
+
+    // 确认提示
+    async confirm(message: string, defaultYes: boolean = false):
+  Promise<boolean> {
+      const suffix = defaultYes ? ' [Y/n]' : ' [y/N]';
+      const answer = await this.prompt(message + suffix);
+
+      if (!answer) return defaultYes;
+      return answer.toLowerCase().startsWith('y');
+    }
+
+    // 选择菜单
+    async select(message: string, choices: string[]): Promise<number> {
+      console.log(`\n${message}`);
+      choices.forEach((choice, index) => {
+        console.log(`  ${index + 1}. ${choice}`);
+      });
+
+      while (true) {
+        const answer = await this.prompt('请选择 (1-' + choices.length + ')');
+        const choice = parseInt(answer);
+
+        if (choice >= 1 && choice <= choices.length) {
+          return choice - 1;
+        }
+
+        console.log(chalk.red('❌ 请输入有效的选择！'));
+      }
+    }
+  }
+
+  Progress Display Layer
+
+  Responsibility: 进度条显示、状态更新和操作反馈
+
+  // 进度显示组件
+  class ProgressDisplay {
+    private progressBar: SingleBar | null = null;
+    private multiBar: MultiBar | null = null;
+
+    // 单一进度条
+    startProgress(total: number, description: string): SingleBar {
+      this.progressBar = new SingleBar({
+        format: `${description} |{bar}| {percentage}% | {value}/{total} | 速度: 
+  {rate}/s | ETA: {eta}s | {status}`,
+        barCompleteChar: '█',
+        barIncompleteChar: '░',
+        hideCursor: true,
+        clearOnComplete: false,
+        stopOnComplete: true
+      }, Presets.shades_classic);
+
+      this.progressBar.start(total, 0, { status: '准备中...' });
+      return this.progressBar;
+    }
+
+    // 多任务进度条（跨账号操作）
+    startMultiProgress(): MultiBar {
+      this.multiBar = new MultiBar({
+        clearOnComplete: false,
+        hideCursor: true,
+        format: ' {account} |{bar}| {percentage}% | {value}/{total} | {status}'
+      }, Presets.shades_grey);
+
+      return this.multiBar;
+    }
+
+    // 实时状态显示
+    showStatus(message: string, type: 'info' | 'success' | 'warning' | 'error' =
+   'info') {
+      const symbols = {
+        info: chalk.blue('ℹ'),
+        success: chalk.green('✅'),
+        warning: chalk.yellow('⚠️'),
+        error: chalk.red('❌')
+      };
+
+      console.log(`${symbols[type]} ${message}`);
+    }
+
+    // 结果汇总显示
+    showSummary(results: OperationSummary) {
+      console.log('\n' + chalk.bold('📊 操作汇总'));
+      console.log('─'.repeat(50));
+      console.log(`总数: ${results.total}`);
+      console.log(`${chalk.green('成功')}: ${results.successful}`);
+      console.log(`${chalk.red('失败')}: ${results.failed}`);
+      console.log(`耗时: ${results.duration}ms`);
+
+      if (results.errors.length > 0) {
+        console.log('\n' + chalk.red('❌ 错误详情:'));
+        results.errors.forEach((error, index) => {
+          console.log(`  ${index + 1}. ${error.message}`);
+        });
+      }
+    }
+  }
+
+  CLI主题和样式系统
+
+  // CLI主题配置
+  interface CLITheme {
+    colors: {
+      primary: string;
+      success: string;
+      warning: string;
+      error: string;
+      info: string;
+      muted: string;
+    };
+    symbols: {
+      success: string;
+      error: string;
+      warning: string;
+      info: string;
+      arrow: string;
+      bullet: string;
+    };
+    styles: {
+      header: (text: string) => string;
+      subheader: (text: string) => string;
+      emphasis: (text: string) => string;
+      code: (text: string) => string;
+    };
+  }
+
+  // 默认主题
+  const DEFAULT_THEME: CLITheme = {
+    colors: {
+      primary: '#0066cc',
+      success: '#28a745',
+      warning: '#ffc107',
+      error: '#dc3545',
+      info: '#17a2b8',
+      muted: '#6c757d'
+    },
+    symbols: {
+      success: '✅',
+      error: '❌',
+      warning: '⚠️',
+      info: 'ℹ️',
+      arrow: '→',
+      bullet: '•'
+    },
+    styles: {
+      header: (text) => chalk.bold.underline(text),
+      subheader: (text) => chalk.bold(text),
+      emphasis: (text) => chalk.cyan(text),
+      code: (text) => chalk.gray.bgBlack(` ${text} `)
+    }
+  };
+
+  帮助系统架构
+
+  // 帮助文档生成器
+  class HelpGenerator {
+    // 生成命令帮助
+    generateCommandHelp(command: CommandInterface): string {
+      const sections: string[] = [];
+
+      // 命令描述
+      sections.push(chalk.bold(command.name));
+      sections.push(command.description);
+
+      // 使用方法
+      if (command.subcommands) {
+        sections.push('\n' + chalk.underline('使用方法:'));
+        command.subcommands.forEach(sub => {
+          sections.push(`  ${command.name} ${sub} [选项]`);
+        });
+      }
+
+      // 选项说明
+      if (command.options.length > 0) {
+        sections.push('\n' + chalk.underline('选项:'));
+        command.options.forEach(option => {
+          sections.push(`  ${option.flag}\t${option.description}`);
+        });
+      }
+
+      // 示例
+      if (command.examples) {
+        sections.push('\n' + chalk.underline('示例:'));
+        command.examples.forEach(example => {
+          sections.push(`  ${chalk.gray('$')} ${example.command}`);
+          sections.push(`    ${example.description}`);
+        });
+      }
+
+      return sections.join('\n');
+    }
+
+    // 生成快速入门指南
+    generateQuickStart(): string {
+      return `
+  ${chalk.bold.blue('Polyv CLI 快速入门')}
+
+  ${chalk.underline('1. 配置账号')}
+    ${chalk.gray('$')} polyv-cli config add-account
+    
+  ${chalk.underline('2. 创建频道')}
+    ${chalk.gray('$')} polyv-cli channel create --name "我的频道"
+    
+  ${chalk.underline('3. 查看频道列表')}
+    ${chalk.gray('$')} polyv-cli channel list
+    
+  ${chalk.underline('4. 批量操作')}
+    ${chalk.gray('$')} polyv-cli channel create-batch --file channels.csv
+    
+  更多帮助: polyv-cli --help
+      `.trim();
+    }
+  }
+
+  错误展示组件
+
+  // 错误展示组件
+  class ErrorDisplay {
+    // 显示详细错误信息
+    showError(error: ProcessedError) {
+      console.log(chalk.red('\n❌ 操作失败'));
+      console.log('─'.repeat(50));
+      console.log(`错误类型: ${error.type}`);
+      console.log(`错误代码: ${error.code}`);
+      console.log(`错误信息: ${error.message}`);
+
+      if (error.suggestion) {
+        console.log(`\n💡 建议: ${chalk.yellow(error.suggestion)}`);
+      }
+
+      if (error.details) {
+        console.log('\n详细信息:');
+        console.log(JSON.stringify(error.details, null, 2));
+      }
+    }
+
+    // 显示网络连接错误
+    showConnectionError(error: NetworkError) {
+      console.log(chalk.red('\n🌐 网络连接错误'));
+      console.log('─'.repeat(50));
+      console.log('无法连接到Polyv API服务器');
+      console.log(`\n请检查:`);
+      console.log(`${chalk.gray('•')} 网络连接是否正常`);
+      console.log(`${chalk.gray('•')} API服务器是否可访问`);
+      console.log(`${chalk.gray('•')} 防火墙设置是否正确`);
+      console.log(`\n可以运行 ${chalk.code('polyv-cli test connection')} 
+  进行诊断`);
+    }
+  }
+
+  CLI应用主架构
+
+  // CLI应用主类
+  class PolyvCLIApp {
+    private commander: Command;
+    private outputFormatter: OutputFormatter;
+    private interactiveInput: InteractiveInput;
+    private progressDisplay: ProgressDisplay;
+    private helpGenerator: HelpGenerator;
+    private errorDisplay: ErrorDisplay;
+
+    constructor() {
+      this.initializeCommands();
+      this.setupGlobalOptions();
+      this.setupErrorHandling();
+    }
+
+    private initializeCommands() {
+      this.commander = new Command();
+      this.commander
+        .name('polyv-cli')
+        .description('Polyv直播频道管理CLI工具')
+        .version(packageJson.version);
+
+      // 注册子命令
+      this.registerConfigCommands();
+      this.registerChannelCommands();
+      this.registerTestCommands();
+    }
+
+    private setupGlobalOptions() {
+      this.commander
+        .option('--verbose', '详细输出模式')
+        .option('--quiet', '静默模式')
+        .option('--format <type>', '输出格式 (table|json|list)', 'table')
+        .option('--config <path>', '指定配置文件路径');
+    }
+
+    async run(args: string[]) {
+      try {
+        await this.commander.parseAsync(args);
+      } catch (error) {
+        this.errorDisplay.showError(this.processError(error));
+        process.exit(1);
+      }
+    }
+  }
+
+  CLI用户体验设计原则：
+
+  1. 一致性：统一的命令格式、参数命名和输出风格
+  2. 可发现性：详细的帮助文档和智能提示
+  3. 容错性：友好的错误提示和恢复建议
+  4. 进度透明：实时的进度反馈和状态更新
+  5. 交互友好：直观的交互流程和确认机制
+
+  ---
+  1. 继续下一部分（Backend Architecture）
+  2. 深入CLI交互体验设计
+  3. 讨论CLI测试和调试工具
+  4. 优化进度显示和反馈机制
+  5. 分析CLI性能和响应速度
+  6. 探讨CLI国际化支持
+  7. 评估CLI可访问性特性
+  8. 验证跨终端兼容性
+  9. 其他CLI架构相关问题
+
+  Select 1-9 or just type your question/feedback:
+
+> 1
+
+⏺ Backend Architecture
+
+  虽然Polyv CLI是一个客户端工具，但它的"后端"是指CLI工具的核心业务逻辑层、服务层
+  和数据处理层。以下是这些后端组件的详细架构设计：
+
+  Service Architecture
+
+  Core Business Services
+
+  // 频道管理服务
+  class ChannelService {
+    constructor(
+      private apiClient: PolyvApiClient,
+      private configManager: ConfigManager,
+      private logger: LoggerService,
+      private cache: CacheService
+    ) {}
+
+    // 创建单个频道
+    async createChannel(
+      accountId: string,
+      channelData: ChannelCreateRequest
+    ): Promise<ChannelCreateResult> {
+      const account = await this.configManager.getAccount(accountId);
+
+      // 验证账号权限和配额
+      await this.validateChannelCreation(account);
+
+      // 执行创建操作
+      const result = await this.apiClient.createChannel(account, channelData);
+
+      // 记录操作日志
+      await this.logger.audit('channel-create', {
+        accountId,
+        channelId: result.channelId,
+        channelName: channelData.name,
+        result: 'success'
+      });
+
+      // 清除相关缓存
+      await this.cache.invalidatePattern(`channels:${accountId}:*`);
+
+      return result;
+    }
+
+    // 批量创建频道
+    async batchCreateChannels(
+      accountId: string,
+      channelsData: ChannelCreateRequest[],
+      options: BatchOptions
+    ): Promise<BatchOperationResult> {
+      const batchManager = new BatchOperationManager(this.apiClient);
+
+      return await batchManager.executeBatch({
+        operation: 'create',
+        accountId,
+        data: channelsData,
+        concurrency: options.concurrency || 5,
+        continueOnError: options.continueOnError !== false
+      });
+    }
+
+    // 跨账号批量操作
+    async crossAccountBatchOperation(
+      accountIds: string[],
+      operation: BatchOperation
+    ): Promise<CrossAccountResult> {
+      const coordinator = new CrossAccountCoordinator();
+      return await coordinator.execute(accountIds, operation);
+    }
+  }
+
+  // 配置管理服务
+  class ConfigService {
+    constructor(
+      private configRepo: ConfigRepository,
+      private credentialRepo: CredentialRepository,
+      private validator: ConfigValidator
+    ) {}
+
+    async addAccount(accountData: AddAccountRequest): Promise<void> {
+      // 验证输入数据
+      const validation = await this.validator.validateAccount(accountData);
+      if (!validation.valid) {
+        throw new ValidationError('账号配置无效', validation.errors);
+      }
+
+      // 测试API连接
+      const tempClient = new PolyvApiClient({
+        baseUrl: this.getBaseUrlForEnv(accountData.environment),
+        appId: accountData.appId,
+        appSecret: accountData.appSecret
+      });
+
+      await tempClient.testConnection();
+
+      // 分离存储敏感和非敏感信息
+      const { appSecret, ...publicData } = accountData;
+
+      // 存储到系统密钥库
+      await this.credentialRepo.store(accountData.id, {
+        appSecret,
+        createdAt: new Date().toISOString(),
+        encryptionVersion: 1
+      });
+
+      // 存储到配置文件
+      const config = await this.configRepo.load();
+      config.accounts.push({
+        ...publicData,
+        createdAt: new Date().toISOString(),
+        lastUsed: new Date().toISOString()
+      });
+
+      await this.configRepo.save(config);
+    }
+  }
+
+  // 认证和安全服务
+  class AuthService {
+    constructor(
+      private credentialRepo: CredentialRepository,
+      private signatureGenerator: SignatureGenerator
+    ) {}
+
+    async getAuthenticatedClient(accountId: string): Promise<PolyvApiClient> {
+      const account = await this.configRepo.getAccount(accountId);
+      const credentials = await this.credentialRepo.retrieve(accountId);
+
+      if (!credentials) {
+        throw new AuthError('账号凭证未找到，请重新配置');
+      }
+
+      return new PolyvApiClient({
+        baseUrl: account.baseUrl,
+        appId: account.appId,
+        appSecret: credentials.appSecret,
+        userId: account.userId,
+        signatureGenerator: this.signatureGenerator
+      });
+    }
+
+    async validateAccountAccess(accountId: string): Promise<AccessValidation> {
+      try {
+        const client = await this.getAuthenticatedClient(accountId);
+        const accountInfo = await client.getAccountInfo();
+
+        return {
+          valid: true,
+          permissions: accountInfo.permissions,
+          quota: accountInfo.quota
+        };
+      } catch (error) {
+        return {
+          valid: false,
+          error: error.message
+        };
+      }
+    }
+  }
+
+  Data Access Layer
+
+  // 仓储模式实现
+  class ConfigRepository {
+    private configPath: string;
+    private backupManager: BackupManager;
+
+    constructor() {
+      this.configPath = path.join(os.homedir(), '.polyv-cli', 'config.yaml');
+      this.backupManager = new BackupManager();
+    }
+
+    async load(): Promise<AppConfig> {
+      try {
+        if (!fs.existsSync(this.configPath)) {
+          return this.createDefaultConfig();
+        }
+
+        const configContent = await fs.readFile(this.configPath, 'utf8');
+        const config = yaml.parse(configContent) as AppConfig;
+
+        // 验证配置结构
+        const validation = this.validateConfig(config);
+        if (!validation.valid) {
+          throw new ConfigError('配置文件格式错误', validation.errors);
+        }
+
+        return config;
+      } catch (error) {
+        // 尝试从备份恢复
+        return await this.recoverFromBackup(error);
+      }
+    }
+
+    async save(config: AppConfig): Promise<void> {
+      // 保存前备份现有配置
+      await this.backupManager.createBackup(this.configPath, 'before-save');
+
+      // 更新时间戳
+      config.lastUpdated = new Date().toISOString();
+
+      // 原子性写入
+      const tempPath = `${this.configPath}.tmp`;
+      const configContent = yaml.stringify(config, {
+        indent: 2,
+        quotingType: '"'
+      });
+
+      await fs.writeFile(tempPath, configContent, 'utf8');
+      await fs.rename(tempPath, this.configPath);
+
+      // 设置文件权限 (仅所有者可读写)
+      await fs.chmod(this.configPath, 0o600);
+    }
+  }
+
+  // 凭证仓储
+  class CredentialRepository {
+    private serviceName = 'polyv-cli';
+
+    async store(accountId: string, credentials: StoredCredentials):
+  Promise<void> {
+      const credentialData = JSON.stringify(credentials);
+      await keytar.setPassword(this.serviceName, accountId, credentialData);
+    }
+
+    async retrieve(accountId: string): Promise<StoredCredentials | null> {
+      try {
+        const credentialData = await keytar.getPassword(this.serviceName,
+  accountId);
+        return credentialData ? JSON.parse(credentialData) : null;
+      } catch (error) {
+        throw new CredentialError(`无法获取账号 ${accountId} 的凭证`, error);
+      }
+    }
+
+    async delete(accountId: string): Promise<void> {
+      await keytar.deletePassword(this.serviceName, accountId);
+    }
+
+    async list(): Promise<string[]> {
+      const credentials = await keytar.findCredentials(this.serviceName);
+      return credentials.map(cred => cred.account);
+    }
+  }
+
+  // 缓存仓储
+  class CacheRepository {
+    private cacheDir: string;
+    private defaultTTL = 300; // 5分钟
+
+    constructor() {
+      this.cacheDir = path.join(os.homedir(), '.polyv-cli', 'cache');
+      this.ensureCacheDir();
+    }
+
+    async get<T>(key: string): Promise<T | null> {
+      const cacheFile = this.getCacheFilePath(key);
+
+      if (!fs.existsSync(cacheFile)) {
+        return null;
+      }
+
+      try {
+        const cacheContent = await fs.readFile(cacheFile, 'utf8');
+        const cacheData = JSON.parse(cacheContent) as CacheEntry<T>;
+
+        // 检查是否过期
+        const now = Date.now();
+        if (now > cacheData.expiresAt) {
+          await this.delete(key);
+          return null;
+        }
+
+        return cacheData.data;
+      } catch (error) {
+        // 缓存文件损坏，删除并返回null
+        await this.delete(key);
+        return null;
+      }
+    }
+
+    async set<T>(key: string, data: T, ttl?: number): Promise<void> {
+      const cacheFile = this.getCacheFilePath(key);
+      const expiresAt = Date.now() + (ttl || this.defaultTTL) * 1000;
+
+      const cacheData: CacheEntry<T> = {
+        data,
+        createdAt: Date.now(),
+        expiresAt
+      };
+
+      await fs.writeFile(cacheFile, JSON.stringify(cacheData), 'utf8');
+    }
+  }
+
+  Business Logic Layer
+
+  // 批量操作管理器
+  class BatchOperationManager {
+    private concurrencyLimit: ReturnType<typeof pLimit>;
+
+    constructor(
+      private apiClient: PolyvApiClient,
+      private progressReporter: ProgressReporter,
+      private stateManager: BatchStateManager
+    ) {}
+
+    async executeBatch<T>(operation: BatchOperation<T>): Promise<BatchResult<T>>
+   {
+      // 创建操作状态
+      const operationId = this.generateOperationId();
+      const batchState: BatchOperationState = {
+        operationId,
+        type: operation.type,
+        status: 'pending',
+        accountIds: [operation.accountId],
+        createdAt: new Date().toISOString(),
+        progress: {
+          total: operation.data.length,
+          completed: 0,
+          successful: 0,
+          failed: 0
+        },
+        parameters: {
+          concurrency: operation.concurrency,
+          continueOnError: operation.continueOnError
+        },
+        results: [],
+        errorSummary: {
+          networkErrors: 0,
+          permissionErrors: 0,
+          businessErrors: 0,
+          unknownErrors: 0
+        }
+      };
+
+      await this.stateManager.save(batchState);
+
+      try {
+        // 设置并发限制
+        this.concurrencyLimit = pLimit(operation.concurrency);
+
+        // 开始进度显示
+        const progressBar = this.progressReporter.startProgress(
+          operation.data.length,
+          `执行${operation.type}操作`
+        );
+
+        // 更新状态为运行中
+        batchState.status = 'running';
+        batchState.startedAt = new Date().toISOString();
+        await this.stateManager.update(operationId, batchState);
+
+        // 执行批量操作
+        const results = await Promise.allSettled(
+          operation.data.map((item, index) =>
+            this.concurrencyLimit(() => this.executeItem(operation, item, index,
+   batchState))
+          )
+        );
+
+        // 处理结果
+        const finalResult = this.processResults(results, batchState);
+
+        // 完成操作
+        batchState.status = finalResult.hasErrors ? 'completed' : 'completed';
+        batchState.completedAt = new Date().toISOString();
+        await this.stateManager.update(operationId, batchState);
+
+        progressBar.stop();
+
+        return finalResult;
+
+      } catch (error) {
+        // 标记为失败
+        batchState.status = 'failed';
+        batchState.completedAt = new Date().toISOString();
+        await this.stateManager.update(operationId, batchState);
+
+        throw error;
+      }
+    }
+
+    private async executeItem<T>(
+      operation: BatchOperation<T>,
+      item: T,
+      index: number,
+      batchState: BatchOperationState
+    ): Promise<any> {
+      try {
+        let result;
+
+        switch (operation.type) {
+          case 'create':
+            result = await this.apiClient.createChannel(
+              operation.account,
+              item as ChannelCreateRequest
+            );
+            break;
+          case 'delete':
+            result = await this.apiClient.deleteChannel(
+              operation.account,
+              (item as any).channelId
+            );
+            break;
+          default:
+            throw new Error(`不支持的操作类型: ${operation.type}`);
+        }
+
+        // 记录成功结果
+        batchState.results[index] = {
+          index,
+          accountId: operation.accountId,
+          status: 'success',
+          data: result,
+          timestamp: new Date().toISOString()
+        };
+
+        batchState.progress.successful++;
+
+        return result;
+
+      } catch (error) {
+        // 记录失败结果
+        batchState.results[index] = {
+          index,
+          accountId: operation.accountId,
+          status: 'failed',
+          error: error.message,
+          timestamp: new Date().toISOString()
+        };
+
+        batchState.progress.failed++;
+        this.categorizeError(error, batchState.errorSummary);
+
+        if (!operation.continueOnError) {
+          throw error;
+        }
+
+        return null;
+      } finally {
+        batchState.progress.completed++;
+        await this.stateManager.update(batchState.operationId, batchState);
+      }
+    }
+  }
+
+  // 跨账号协调器
+  class CrossAccountCoordinator {
+    constructor(
+      private configService: ConfigService,
+      private batchManager: BatchOperationManager
+    ) {}
+
+    async execute(
+      accountIds: string[],
+      operation: CrossAccountOperation
+    ): Promise<CrossAccountResult> {
+      const accountResults: AccountOperationResult[] = [];
+
+      // 验证所有账号
+      const validationResults = await Promise.allSettled(
+        accountIds.map(id => this.configService.validateAccount(id))
+      );
+
+      // 并行执行每个账号的操作
+      const operationPromises = accountIds.map(async (accountId, index) => {
+        const validation = validationResults[index];
+
+        if (validation.status === 'rejected') {
+          return {
+            accountId,
+            status: 'failed' as const,
+            error: '账号验证失败',
+            results: []
+          };
+        }
+
+        try {
+          const result = await this.batchManager.executeBatch({
+            ...operation,
+            accountId
+          });
+
+          return {
+            accountId,
+            status: 'success' as const,
+            results: result.results,
+            summary: result.summary
+          };
+
+        } catch (error) {
+          return {
+            accountId,
+            status: 'failed' as const,
+            error: error.message,
+            results: []
+          };
+        }
+      });
+
+      const results = await Promise.allSettled(operationPromises);
+
+      // 聚合结果
+      return this.aggregateResults(results.map(r =>
+        r.status === 'fulfilled' ? r.value : {
+          accountId: 'unknown',
+          status: 'failed',
+          error: 'Operation failed',
+          results: []
+        }
+      ));
+    }
+  }
+
+  Error Handling and Retry Logic
+
+  // 错误处理服务
+  class ErrorHandlingService {
+    private maxRetries = 3;
+    private baseDelay = 1000; // 1秒
+
+    async executeWithRetry<T>(
+      operation: () => Promise<T>,
+      context: OperationContext
+    ): Promise<T> {
+      let lastError: Error;
+
+      for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
+        try {
+          return await operation();
+        } catch (error) {
+          lastError = error;
+
+          const shouldRetry = this.shouldRetry(error, attempt);
+          if (!shouldRetry) {
+            throw this.processError(error, context);
+          }
+
+          if (attempt < this.maxRetries) {
+            const delay = this.calculateDelay(attempt);
+            await this.sleep(delay);
+          }
+        }
+      }
+
+      throw this.processError(lastError!, context);
+    }
+
+    private shouldRetry(error: any, attempt: number): boolean {
+      if (attempt >= this.maxRetries) return false;
+
+      // 网络错误重试
+      if (error.code === 'ECONNRESET' || error.code === 'ENOTFOUND') {
+        return true;
+      }
+
+      // HTTP 5xx错误重试
+      if (error.response?.status >= 500) {
+        return true;
+      }
+
+      // 429 限流错误重试
+      if (error.response?.status === 429) {
+        return true;
+      }
+
+      return false;
+    }
+
+    private calculateDelay(attempt: number): number {
+      // 指数退避算法
+      return this.baseDelay * Math.pow(2, attempt) + Math.random() * 1000;
+    }
+  }
+
+  后端架构设计原则：
+
+  1. 分层架构：Service层 → Repository层 → 数据存储层
+  2. 依赖注入：通过构造函数注入依赖，便于测试和扩展
+  3. 错误隔离：每个服务有独立的错误边界和处理逻辑
+  4. 事务一致性：配置更新的原子性操作
+  5. 缓存策略：智能缓存减少API调用
+  6. 并发控制：批量操作的并发数量控制
+
+  ---
+  1. 继续下一部分（Unified Project Structure）
+  2. 深入业务逻辑层设计
+  3. 讨论数据访问层优化
+  4. 分析错误处理和重试策略
+  5. 探讨服务间通信机制
+  6. 优化批量操作性能
+  7. 评估后端组件的可测试性
+  8. 验证安全性和权限控制
+  9. 其他后端架构相关问题
+
+  Select 1-9 or just type your question/feedback:
+
+> 1
+
+⏺ Unified Project Structure
+
+  基于Node.js/TypeScript CLI工具的特性和技术栈选择，以下是Polyv
+  CLI工具的完整项目结构：
+
+  polyv-cli-demo/
+  ├── .github/                          # CI/CD工作流
+  │   └── workflows/
+  │       ├── ci.yml                    # 持续集成流程
+  │       ├── release.yml               # 发布流程
+  │       └── test.yml                  # 自动化测试
+  ├── .vscode/                          # VS Code配置
+  │   ├── settings.json                 # 编辑器设置
+  │   ├── launch.json                   # 调试配置
+  │   └── extensions.json               # 推荐扩展
+  ├── bin/                              # 可执行文件
+  │   ├── polyv-cli                     # Unix/Linux可执行文件
+  │   └── polyv-cli.cmd                 # Windows批处理文件
+  ├── src/                              # 源代码目录
+  │   ├── commands/                     # CLI命令实现
+  │   │   ├── config/                   # 配置管理命令
+  │   │   │   ├── add-account.ts        # 添加账号命令
+  │   │   │   ├── init.ts               # 初始化配置命令
+  │   │   │   ├── list.ts               # 列出配置命令
+  │   │   │   ├── remove.ts             # 删除配置命令
+  │   │   │   ├── set-default.ts        # 设置默认命令
+  │   │   │   └── index.ts              # 配置命令入口
+  │   │   ├── channel/                  # 频道管理命令
+  │   │   │   ├── create.ts             # 创建频道命令
+  │   │   │   ├── delete.ts             # 删除频道命令
+  │   │   │   ├── update.ts             # 更新频道命令
+  │   │   │   ├── list.ts               # 列出频道命令
+  │   │   │   ├── show.ts               # 显示频道详情命令
+  │   │   │   ├── create-batch.ts       # 批量创建频道命令
+  │   │   │   ├── delete-batch.ts       # 批量删除频道命令
+  │   │   │   └── index.ts              # 频道命令入口
+  │   │   ├── test/                     # 测试命令
+  │   │   │   ├── connection.ts         # 连接测试命令
+  │   │   │   └── index.ts              # 测试命令入口
+  │   │   └── index.ts                  # 命令注册中心
+  │   ├── services/                     # 业务逻辑服务层
+  │   │   ├── channel.service.ts        # 频道管理服务
+  │   │   ├── config.service.ts         # 配置管理服务
+  │   │   ├── auth.service.ts           # 认证服务
+  │   │   ├── batch.service.ts          # 批量操作服务
+  │   │   ├── cross-account.service.ts  # 跨账号协调服务
+  │   │   └── index.ts                  # 服务导出
+  │   ├── repositories/                 # 数据访问层
+  │   │   ├── config.repository.ts      # 配置数据仓储
+  │   │   ├── credential.repository.ts  # 凭证数据仓储
+  │   │   ├── cache.repository.ts       # 缓存数据仓储
+  │   │   ├── log.repository.ts         # 日志数据仓储
+  │   │   ├── batch-state.repository.ts # 批量操作状态仓储
+  │   │   └── index.ts                  # 仓储导出
+  │   ├── clients/                      # 外部API客户端
+  │   │   ├── polyv-api.client.ts       # Polyv API客户端
+  │   │   ├── npm.client.ts             # npm版本检查客户端
+  │   │   └── index.ts                  # 客户端导出
+  │   ├── core/                         # 核心组件
+  │   │   ├── batch-manager.ts          # 批量操作管理器
+  │   │   ├── cross-account-coordinator.ts # 跨账号协调器
+  │   │   ├── progress-reporter.ts      # 进度报告器
+  │   │   ├── error-handler.ts          # 错误处理器
+  │   │   ├── signature-generator.ts    # 签名生成器
+  │   │   └── index.ts                  # 核心组件导出
+  │   ├── ui/                           # 用户界面组件
+  │   │   ├── output-formatter.ts       # 输出格式化
+  │   │   ├── interactive-input.ts      # 交互式输入
+  │   │   ├── progress-display.ts       # 进度显示
+  │   │   ├── error-display.ts          # 错误展示
+  │   │   ├── help-generator.ts         # 帮助文档生成
+  │   │   ├── theme.ts                  # CLI主题配置
+  │   │   └── index.ts                  # UI组件导出
+  │   ├── types/                        # TypeScript类型定义
+  │   │   ├── config.types.ts           # 配置相关类型
+  │   │   ├── api.types.ts              # API相关类型
+  │   │   ├── command.types.ts          # 命令相关类型
+  │   │   ├── batch.types.ts            # 批量操作相关类型
+  │   │   ├── error.types.ts            # 错误相关类型
+  │   │   └── index.ts                  # 类型导出
+  │   ├── utils/                        # 通用工具函数
+  │   │   ├── crypto.ts                 # 加密相关工具
+  │   │   ├── file.ts                   # 文件操作工具
+  │   │   ├── network.ts                # 网络相关工具
+  │   │   ├── validation.ts             # 数据验证工具
+  │   │   ├── format.ts                 # 格式化工具
+  │   │   ├── time.ts                   # 时间处理工具
+  │   │   ├── path.ts                   # 路径处理工具
+  │   │   └── index.ts                  # 工具函数导出
+  │   ├── constants/                    # 常量定义
+  │   │   ├── api.constants.ts          # API相关常量
+  │   │   ├── config.constants.ts       # 配置相关常量
+  │   │   ├── error.constants.ts        # 错误相关常量
+  │   │   ├── path.constants.ts         # 路径相关常量
+  │   │   └── index.ts                  # 常量导出
+  │   ├── validators/                   # 数据验证器
+  │   │   ├── config.validator.ts       # 配置验证器
+  │   │   ├── account.validator.ts      # 账号验证器
+  │   │   ├── channel.validator.ts      # 频道验证器
+  │   │   └── index.ts                  # 验证器导出
+  │   ├── middlewares/                  # CLI中间件
+  │   │   ├── auth.middleware.ts        # 认证中间件
+  │   │   ├── logging.middleware.ts     # 日志中间件
+  │   │   ├── validation.middleware.ts  # 验证中间件
+  │   │   └── index.ts                  # 中间件导出
+  │   ├── cli.ts                        # CLI应用主入口
+  │   └── index.ts                      # 模块导出入口
+  ├── tests/                            # 测试代码
+  │   ├── unit/                         # 单元测试
+  │   │   ├── commands/                 # 命令测试
+  │   │   ├── services/                 # 服务测试
+  │   │   ├── repositories/             # 仓储测试
+  │   │   ├── clients/                  # 客户端测试
+  │   │   ├── core/                     # 核心组件测试
+  │   │   ├── ui/                       # UI组件测试
+  │   │   └── utils/                    # 工具函数测试
+  │   ├── integration/                  # 集成测试
+  │   │   ├── api-integration.test.ts   # API集成测试
+  │   │   ├── config-integration.test.ts # 配置集成测试
+  │   │   └── batch-operation.test.ts   # 批量操作集成测试
+  │   ├── e2e/                          # 端到端测试
+  │   │   ├── cli-commands.test.ts      # CLI命令测试
+  │   │   ├── batch-operations.test.ts  # 批量操作测试
+  │   │   └── cross-account.test.ts     # 跨账号测试
+  │   ├── fixtures/                     # 测试数据
+  │   │   ├── configs/                  # 配置文件示例
+  │   │   ├── api-responses/            # API响应示例
+  │   │   └── test-data/                # 测试数据文件
+  │   ├── helpers/                      # 测试辅助工具
+  │   │   ├── mock-api.ts               # API Mock工具
+  │   │   ├── test-config.ts            # 测试配置工具
+  │   │   └── assertions.ts             # 自定义断言
+  │   └── setup.ts                      # 测试环境设置
+  ├── docs/                             # 项目文档
+  │   ├── api/                          # API文档 (已存在)
+  │   │   ├── buildSign.md
+  │   │   └── channel/
+  │   ├── architecture.md               # 架构文档 (将生成)
+  │   ├── prd.md                        # 产品需求文档 (已存在)
+  │   ├── user-guide.md                 # 用户指南
+  │   ├── development.md                # 开发指南
+  │   ├── deployment.md                 # 部署指南
+  │   └── troubleshooting.md            # 故障排除
+  ├── examples/                         # 使用示例
+  │   ├── batch-operations/             # 批量操作示例
+  │   │   ├── channels.csv              # 频道批量创建示例
+  │   │   └── batch-delete.json         # 批量删除示例
+  │   ├── config-templates/             # 配置模板
+  │   │   ├── basic-config.yaml         # 基础配置模板
+  │   │   └── multi-account.yaml        # 多账号配置模板
+  │   └── scripts/                      # 示例脚本
+  │       ├── setup-development.sh      # 开发环境设置
+  │       └── bulk-import.js            # 批量导入示例
+  ├── scripts/                          # 构建和部署脚本
+  │   ├── build.js                      # 构建脚本
+  │   ├── test.js                       # 测试脚本
+  │   ├── release.js                    # 发布脚本
+  │   ├── setup-dev.js                  # 开发环境设置
+  │   └── clean.js                      # 清理脚本
+  ├── config/                           # 工具配置文件
+  │   ├── jest.config.js                # Jest测试配置
+  │   ├── eslint.config.js              # ESLint配置
+  │   ├── prettier.config.js            # Prettier配置
+  │   └── tsconfig.json                 # TypeScript配置
+  ├── .env.example                      # 环境变量模板
+  ├── .gitignore                        # Git忽略规则
+  ├── .npmignore                        # npm发布忽略规则
+  ├── package.json                      # npm包配置
+  ├── package-lock.json                 # 依赖锁定文件
+  ├── tsconfig.json                     # TypeScript根配置
+  ├── tsconfig.build.json               # 构建配置
+  ├── README.md                         # 项目说明
+  ├── CHANGELOG.md                      # 变更日志
+  ├── LICENSE                           # 许可证文件
+  └── .npmrc                           # npm配置
+
+  关键文件配置示例
+
+  package.json
+
+  {
+    "name": "polyv-cli",
+    "version": "1.0.0",
+    "description": "Polyv直播频道管理CLI工具",
+    "bin": {
+      "polyv-cli": "./bin/polyv-cli"
+    },
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "scripts": {
+      "build": "tsc -p tsconfig.build.json",
+      "dev": "tsx src/cli.ts",
+      "test": "jest",
+      "test:watch": "jest --watch",
+      "test:coverage": "jest --coverage",
+      "test:e2e": "jest --testPathPattern=e2e",
+      "lint": "eslint src/**/*.ts",
+      "lint:fix": "eslint src/**/*.ts --fix",
+      "format": "prettier --write src/**/*.ts",
+      "clean": "rimraf dist",
+      "prepublishOnly": "npm run clean && npm run build && npm run test",
+      "release": "semantic-release"
+    },
+    "keywords": ["polyv", "cli", "live", "streaming", "batch", "management"],
+    "author": "Your Name <your.email@example.com>",
+    "license": "MIT",
+    "dependencies": {
+      "commander": "^11.0.0",
+      "axios": "^1.6.0",
+      "js-yaml": "^4.1.0",
+      "keytar": "^7.9.0",
+      "winston": "^3.10.0",
+      "p-limit": "^5.0.0",
+      "cli-progress": "^3.12.0",
+      "chalk": "^5.3.0",
+      "cli-table3": "^0.6.3",
+      "inquirer": "^9.2.0"
+    },
+    "devDependencies": {
+      "@types/node": "^20.0.0",
+      "@types/js-yaml": "^4.0.0",
+      "@types/jest": "^29.0.0",
+      "typescript": "^5.0.0",
+      "tsx": "^4.0.0",
+      "jest": "^29.0.0",
+      "ts-jest": "^29.0.0",
+      "eslint": "^8.50.0",
+      "@typescript-eslint/parser": "^6.0.0",
+      "@typescript-eslint/eslint-plugin": "^6.0.0",
+      "prettier": "^3.0.0",
+      "rimraf": "^5.0.0",
+      "semantic-release": "^22.0.0"
+    },
+    "files": [
+      "dist/",
+      "bin/",
+      "README.md",
+      "CHANGELOG.md"
+    ],
+    "engines": {
+      "node": ">=18.0.0"
+    }
+  }
+
+  tsconfig.json
+
+  {
+    "compilerOptions": {
+      "target": "ES2022",
+      "module": "NodeNext",
+      "lib": ["ES2022"],
+      "outDir": "./dist",
+      "rootDir": "./src",
+      "strict": true,
+      "esModuleInterop": true,
+      "skipLibCheck": true,
+      "forceConsistentCasingInFileNames": true,
+      "resolveJsonModule": true,
+      "declaration": true,
+      "declarationMap": true,
+      "sourceMap": true,
+      "removeComments": true,
+      "noUnusedLocals": true,
+      "noUnusedParameters": true,
+      "noImplicitReturns": true,
+      "noFallthroughCasesInSwitch": true,
+      "moduleResolution": "NodeNext",
+      "baseUrl": "./src",
+      "paths": {
+        "@/*": ["./*"],
+        "@/commands/*": ["./commands/*"],
+        "@/services/*": ["./services/*"],
+        "@/types/*": ["./types/*"],
+        "@/utils/*": ["./utils/*"]
+      }
+    },
+    "include": ["src/**/*"],
+    "exclude": ["node_modules", "dist", "tests"]
+  }
+
+  bin/polyv-cli (可执行文件)
+
+  #!/usr/bin/env node
+
+  const path = require('path');
+  const { spawn } = require('child_process');
+
+  // 检查Node.js版本
+  const nodeVersion = process.version;
+  const majorVersion = parseInt(nodeVersion.slice(1).split('.')[0]);
+
+  if (majorVersion < 18) {
+    console.error('❌ Polyv CLI需要Node.js 18.0.0或更高版本');
+    console.error(`当前版本: ${nodeVersion}`);
+    process.exit(1);
+  }
+
+  // 运行CLI应用
+  const cliPath = path.join(__dirname, '..', 'dist', 'cli.js');
+
+  const child = spawn('node', [cliPath, ...process.argv.slice(2)], {
+    stdio: 'inherit',
+    env: process.env
+  });
+
+  child.on('exit', (code) => {
+    process.exit(code || 0);
+  });
+
+  .github/workflows/ci.yml
+
+  name: CI
+
+  on:
+    push:
+      branches: [main, develop]
+    pull_request:
+      branches: [main]
+
+  jobs:
+    test:
+      runs-on: ${{ matrix.os }}
+      strategy:
+        matrix:
+          os: [ubuntu-latest, windows-latest, macos-latest]
+          node-version: [18, 20]
+
+      steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run test:coverage
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v3
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == 20
+
+    e2e:
+      runs-on: ubuntu-latest
+      needs: test
+      steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:e2e
+
+  项目结构设计原则：
+
+  1. 模块化组织：按功能和职责清晰分层
+  2. 类型安全：完整的TypeScript类型定义
+  3. 测试完整性：单元、集成、端到端测试全覆盖
+  4. 开发体验：完善的开发工具配置
+  5. 发布就绪：标准的npm包结构和CI/CD流程
+  6. 文档齐全：API文档、用户指南、开发文档
+
+  ---
+  1. 继续下一部分（Development Workflow）
+  2. 深入项目构建和发布流程
+  3. 讨论测试策略和覆盖率
+  4. 优化开发环境配置
+  5. 分析依赖管理策略
+  6. 探讨项目文档组织
+  7. 评估CI/CD流程设计
+  8. 验证跨平台兼容性
+  9. 其他项目结构相关问题
+
+  Select 1-9 or just type your question/feedback:
+
+> 1
+
+⏺ Update Todos
+  ⎿  ☒ 创建Polyv CLI工具的全栈架构文档
+
+⏺ Development Workflow
+
+  定义Polyv CLI工具的完整开发工作流程，包括本地开发设置、开发命令和环境配置：
+
+  Local Development Setup
+
+  Prerequisites
+
+  # 安装Node.js (版本18.0.0或更高)
+  curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+  sudo apt-get install -y nodejs
+
+  # 或使用nvm管理Node版本
+  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh |
+  bash
+  nvm install 20
+  nvm use 20
+
+  # 验证安装
+  node --version  # 应显示 v20.x.x
+  npm --version   # 应显示 10.x.x
+
+  # 安装Git (如果未安装)
+  sudo apt-get install git
+
+  # 全局安装开发工具
+  npm install -g typescript tsx jest
+
+  Initial Setup
+
+  # 1. 克隆项目
+  git clone https://github.com/your-org/polyv-cli-demo.git
+  cd polyv-cli-demo
+
+  # 2. 安装依赖
+  npm install
+
+  # 3. 复制环境变量模板
+  cp .env.example .env
+
+  # 4. 构建项目
+  npm run build
+
+  # 5. 运行测试确保环境正常
+  npm test
+
+  # 6. 全局链接本地开发版本
+  npm link
+
+  # 7. 验证安装
+  polyv-cli --version
+  polyv-cli --help
+
+  Development Commands
+
+  # 开发模式 - 直接运行TypeScript
+  npm run dev -- --help
+  npm run dev -- config init
+  npm run dev -- channel list
+
+  # 监听模式开发
+  npm run dev:watch  # 文件变化时自动重启
+
+  # 构建项目
+  npm run build         # 生产构建
+  npm run build:dev     # 开发构建 (保留源映射)
+  npm run build:watch   # 监听模式构建
+
+  # 测试相关
+  npm test              # 运行所有测试
+  npm run test:unit     # 仅单元测试
+  npm run test:integration  # 仅集成测试
+  npm run test:e2e      # 端到端测试
+  npm run test:watch    # 监听模式测试
+  npm run test:coverage # 测试覆盖率报告
+
+  # 代码质量
+  npm run lint          # 代码检查
+  npm run lint:fix      # 自动修复代码问题
+  npm run format        # 代码格式化
+  npm run type-check    # TypeScript类型检查
+
+  # 清理和重置
+  npm run clean         # 清理构建产物
+  npm run reset         # 完全重置 (清理 + 重新安装)
+
+  Environment Configuration
+
+  Required Environment Variables
+
+  # Frontend (.env.local) - 开发环境变量
+  NODE_ENV=development
+  LOG_LEVEL=debug
+  CLI_CONFIG_DIR=~/.polyv-cli-dev
+  POLYV_API_BASE_URL=https://api.polyv.net/live
+  POLYV_DEV_API_BASE_URL=https://dev-api.polyv.net/live
+
+  # Backend (.env) - 后端配置
+  # 缓存配置
+  CACHE_ENABLED=true
+  CACHE_TTL=300
+  CACHE_MAX_ENTRIES=1000
+
+  # 日志配置
+  LOG_FILE_PATH=~/.polyv-cli-dev/logs/operations.log
+  LOG_FILE_MAX_SIZE=10485760  # 10MB
+  LOG_FILE_MAX_FILES=7        # 保留7天
+
+  # API配置
+  API_TIMEOUT=30000           # 30秒超时
+  API_RETRY_COUNT=3           # 重试3次
+  API_RETRY_DELAY=1000        # 重试延迟1秒
+  MAX_CONCURRENCY=5           # 最大并发数
+
+  # Shared - 共享配置
+  VERSION_CHECK_ENABLED=true
+  VERSION_CHECK_INTERVAL=86400000  # 24小时检查一次
+  TELEMETRY_ENABLED=false          # 开发环境禁用遥测
+
+  开发环境特定配置
+
+  开发者工具设置
+
+  // src/config/development.ts
+  export const developmentConfig = {
+    // 开发模式特定设置
+    debug: true,
+    verboseLogging: true,
+
+    // 使用本地测试配置目录
+    configDir: path.join(os.homedir(), '.polyv-cli-dev'),
+
+    // 开发API端点
+    apiEndpoints: {
+      prod: 'https://api.polyv.net/live',
+      test: 'https://dev-api.polyv.net/live',
+      local: 'http://localhost:3000/api'  // 本地Mock服务器
+    },
+
+    // 开发模式的默认账号配置
+    defaultAccounts: [
+      {
+        id: 'dev-account',
+        name: '开发测试账号',
+        environment: 'test',
+        appId: 'dev-app-id',
+        userId: 'dev-user-id'
+        // appSecret 仍从密钥库获取
+      }
+    ],
+
+    // 开发模式的批量操作限制
+    batchLimits: {
+      maxConcurrency: 2,        // 降低并发数避免API限制
+      maxBatchSize: 10,         // 限制批量操作大小
+      debugDelay: 1000          // 操作间增加延迟便于调试
+    }
+  };
+
+  开发服务器启动脚本
+
+  // scripts/dev-server.js
+  const { spawn } = require('child_process');
+  const chokidar = require('chokidar');
+  const path = require('path');
+
+  class DevServer {
+    constructor() {
+      this.process = null;
+      this.isRestarting = false;
+    }
+
+    start() {
+      console.log('🚀 启动Polyv CLI开发服务器...');
+
+      // 监听源代码变化
+      const watcher = chokidar.watch([
+        'src/**/*.ts',
+        'package.json',
+        'tsconfig.json'
+      ], {
+        ignored: /node_modules/,
+        persistent: true
+      });
+
+      // 首次启动
+      this.startCLI();
+
+      // 文件变化时重启
+      watcher.on('change', (filePath) => {
+        console.log(`📁 检测到文件变化: ${filePath}`);
+        this.restart();
+      });
+
+      // 优雅关闭
+      process.on('SIGINT', () => {
+        console.log('\n🛑 关闭开发服务器...');
+        watcher.close();
+        if (this.process) {
+          this.process.kill();
+        }
+        process.exit(0);
+      });
+    }
+
+    startCLI() {
+      this.process = spawn('tsx', ['src/cli.ts', ...process.argv.slice(2)], {
+        stdio: 'inherit',
+        env: { ...process.env, NODE_ENV: 'development' }
+      });
+
+      this.process.on('exit', (code) => {
+        if (!this.isRestarting && code !== 0) {
+          console.error(`❌ CLI进程异常退出，退出码: ${code}`);
+        }
+      });
+    }
+
+    restart() {
+      if (this.isRestarting) return;
+
+      this.isRestarting = true;
+      console.log('🔄 重启CLI进程...');
+
+      if (this.process) {
+        this.process.kill();
+      }
+
+      setTimeout(() => {
+        this.startCLI();
+        this.isRestarting = false;
+        console.log('✅ CLI进程重启完成');
+      }, 1000);
+    }
+  }
+
+  new DevServer().start();
+
+  调试配置
+
+  VS Code调试配置 (.vscode/launch.json)
+
+  {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "调试CLI - 帮助命令",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/src/cli.ts",
+        "args": ["--help"],
+        "runtimeArgs": ["-r", "tsx/cjs"],
+        "env": {
+          "NODE_ENV": "development"
+        },
+        "console": "integratedTerminal",
+        "skipFiles": ["<node_internals>/**"]
+      },
+      {
+        "name": "调试CLI - 配置初始化",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/src/cli.ts",
+        "args": ["config", "init"],
+        "runtimeArgs": ["-r", "tsx/cjs"],
+        "env": {
+          "NODE_ENV": "development",
+          "LOG_LEVEL": "debug"
+        },
+        "console": "integratedTerminal",
+        "skipFiles": ["<node_internals>/**"]
+      },
+      {
+        "name": "调试CLI - 创建频道",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/src/cli.ts",
+        "args": ["channel", "create", "--name", "测试频道", "--account",
+  "dev-account"],
+        "runtimeArgs": ["-r", "tsx/cjs"],
+        "env": {
+          "NODE_ENV": "development",
+          "LOG_LEVEL": "debug"
+        },
+        "console": "integratedTerminal",
+        "skipFiles": ["<node_internals>/**"]
+      },
+      {
+        "name": "调试测试",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/node_modules/.bin/jest",
+        "args": ["--runInBand", "--no-cache"],
+        "env": {
+          "NODE_ENV": "test"
+        },
+        "console": "integratedTerminal",
+        "skipFiles": ["<node_internals>/**"]
+      }
+    ]
+  }
+
+  开发者辅助工具
+
+  // src/dev/mock-server.ts - API Mock服务器
+  import express from 'express';
+  import { polyvApiResponses } from './fixtures/api-responses';
+
+  export class MockApiServer {
+    private app = express();
+    private port = 3000;
+
+    constructor() {
+      this.setupRoutes();
+    }
+
+    private setupRoutes() {
+      // 模拟Polyv API响应
+      this.app.post('/live/v4/channel/create', (req, res) => {
+        setTimeout(() => {
+          res.json(polyvApiResponses.channelCreate.success);
+        }, Math.random() * 2000); // 模拟网络延迟
+      });
+
+      this.app.post('/live/v3/channel/basic/batch-delete', (req, res) => {
+        const { channelIds } = req.body;
+        if (channelIds.includes('fail-test')) {
+          res.status(400).json(polyvApiResponses.batchDelete.error);
+        } else {
+          res.json(polyvApiResponses.batchDelete.success);
+        }
+      });
+    }
+
+    start() {
+      this.app.listen(this.port, () => {
+        console.log(`🎭 Mock API服务器运行在 http://localhost:${this.port}`);
+      });
+    }
+  }
+
+  // src/dev/test-data-generator.ts - 测试数据生成器
+  export class TestDataGenerator {
+    generateChannels(count: number): ChannelCreateRequest[] {
+      return Array.from({ length: count }, (_, i) => ({
+        name: `测试频道-${i + 1}`,
+        newScene: 'topclass',
+        template: 'ppt',
+        pureRtcEnabled: 'N',
+        type: 'normal'
+      }));
+    }
+
+    generateAccounts(count: number): AccountConfig[] {
+      return Array.from({ length: count }, (_, i) => ({
+        id: `test-account-${i + 1}`,
+        name: `测试账号${i + 1}`,
+        appId: `test-app-${i + 1}`,
+        userId: `test-user-${i + 1}`,
+        environment: i % 2 === 0 ? 'prod' : 'test'
+      }));
+    }
+  }
+
+  开发工作流最佳实践
+
+  Git工作流
+
+  # 功能开发流程
+  git checkout develop
+  git pull origin develop
+  git checkout -b feature/batch-operations
+  # 进行开发...
+  git add .
+  git commit -m "feat: 添加批量操作功能"
+  git push origin feature/batch-operations
+  # 创建Pull Request
+
+  # 热修复流程  
+  git checkout main
+  git pull origin main
+  git checkout -b hotfix/api-timeout-fix
+  # 修复问题...
+  git add .
+  git commit -m "fix: 修复API超时问题"
+  git push origin hotfix/api-timeout-fix
+  # 创建Pull Request到main分支
+
+  代码提交规范
+
+  # 提交消息格式: <type>(<scope>): <description>
+
+  # 类型说明:
+  feat      # 新功能
+  fix       # bug修复  
+  docs      # 文档更新
+  style     # 代码格式调整
+  refactor  # 代码重构
+  test      # 测试相关
+  chore     # 构建工具、辅助工具变动
+
+  # 示例:
+  feat(channel): 添加批量创建频道功能
+  fix(auth): 修复签名生成算法错误
+  docs(api): 更新API文档说明
+  test(batch): 添加批量操作单元测试
+
+  开发环境验证清单
+
+  # 开发环境验证脚本
+  #!/bin/bash
+  echo "🔍 验证开发环境..."
+
+  # 1. 检查Node.js版本
+  node_version=$(node -v)
+  echo "Node.js版本: $node_version"
+
+  # 2. 检查依赖安装
+  npm ls --depth=0 > /dev/null 2>&1
+  if [ $? -eq 0 ]; then
+    echo "✅ 依赖安装正常"
+  else
+    echo "❌ 依赖安装异常，运行 npm install"
+  fi
+
+  # 3. 检查TypeScript编译
+  npm run build > /dev/null 2>&1
+  if [ $? -eq 0 ]; then
+    echo "✅ TypeScript编译成功"
+  else
+    echo "❌ TypeScript编译失败"
+  fi
+
+  # 4. 运行测试
+  npm test > /dev/null 2>&1
+  if [ $? -eq 0 ]; then
+    echo "✅ 测试通过"
+  else
+    echo "⚠️ 测试失败或部分失败"
+  fi
+
+  # 5. 检查代码风格
+  npm run lint > /dev/null 2>&1
+  if [ $? -eq 0 ]; then
+    echo "✅ 代码风格检查通过"
+  else
+    echo "⚠️ 代码风格检查发现问题"
+  fi
+
+  echo "🎉 开发环境验证完成"
+
+  这个开发工作流程确保了：
+  1. 开发效率: 热重载、自动测试、便捷调试
+  2. 代码质量: 自动化检查、测试覆盖、规范提交
+  3. 团队协作: 统一环境、标准流程、清晰文档
+  4. 错误预防: 早期验证、持续集成、自动化测试
+
+  ---
+  现在我们已经完成了Polyv
+  CLI工具的完整全栈架构文档！从高层架构设计到具体的开发工作流程，涵盖了：
+
+  ✅ 高级架构设计和技术选型
+  ✅ 数据模型和API规范
+  ✅ 组件设计和工作流程
+  ✅ 前端CLI界面和后端业务逻辑
+  ✅ 项目结构和开发工作流程
+
+  这个架构文档为您的开发团队提供了完整的技术指导，可以直接用于实际开发。是否需要
+  我将完整的架构文档输出到docs/architecture.md文件中？
+
+> 将完整的架构文档输出到docs/architecture.md文件中
+  ⎿  API Error: Request timed out.
+
+> 继续
+
+⏺ 现在我将完整的架构文档输出到docs/architecture.md文件中。
+
+⏺ Write(docs/architecture.md)
+  ⎿  Wrote 1752 lines to docs/architecture.md                                   
+     # Polyv CLI Fullstack Architecture Document
+     ## Introduction
+     This document outlines the complete fullstack architecture for Polyv CLI,
+     including backend systems, frontend implementation, and their integration.
+     It serves as the single source of truth for AI-driven development, ensuring
+     consistency across the entire technology stack.
+     This unified approach combines what would traditionally be separate backend
+     and frontend architecture documents, streamlining the development process
+     for modern fullstack applications where these concerns are increasingly
+     intertwined.
+     ### Starter Template or Existing Project
+     … +1742 lines (ctrl+r to expand)
+
+⏺ 完美！我已经成功将完整的Polyv CLI全栈架构文档输出到了 docs/architecture.md
+  文件中。
+
+  📋 架构文档已完成！
+
+  这份架构文档包含了：
+
+  ✅ 高级架构设计 - 技术选型、平台选择、架构模式✅ 技术栈定义 -
+  完整的技术选择和版本规范✅ 数据模型设计 - 账号、频道、日志等核心数据结构✅
+  API规范集成 - 基于实际Polyv API文档的集成规范✅ 组件架构 -
+  CLI各个核心组件的详细设计✅ 外部API集成 - Polyv
+  API、系统密钥库等外部服务集成✅ 核心工作流程 - 用户操作的详细流程图✅
+  数据存储设计 - 本地配置、缓存、日志的存储结构✅ 前端CLI架构 -
+  命令行界面和交互设计✅ 后端业务逻辑 - 服务层、数据访问层设计✅ 项目结构 -
+  完整的代码组织和文件结构✅ 开发工作流程 - 开发环境设置和开发流程✅ 部署和CI/CD
+   - 构建、测试、发布流程✅ 安全和性能 - 安全要求和性能优化策略✅ 测试策略 -
+  单元测试、集成测试、E2E测试✅ 编码规范 - 代码标准和最佳实践✅ 错误处理 -
+  统一的错误处理和恢复策略✅ 监控观察 - 日志、指标和监控方案
+
+  这个架构文档可以作为：
+  - 开发团队的技术指导文档
+  - 项目实施的蓝图
+  - AI辅助开发的参考规范
+  - 代码审查的标准
+  - 新成员的学习资料
+
+  现在您的开发团队可以基于这个详细的架构文档开始实际的代码开发工作了！🚀
+
